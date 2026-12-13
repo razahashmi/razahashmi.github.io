@@ -3,29 +3,30 @@ const cases = {
   shape: {
     question:"What does an average hide?",
     lead:"Eight replies. An average of 3 out of 5. What would you tell the manager if you knew nobody actually picked 3?",
-    ownership:"I designed survey scoring and anonymity rules, then led the reporting roadmap for tools used by thousands of employees.",
-    context:"SHAPE Global · 2017–2025",
-    badge:"Head of Product",
-    record:"I joined as an analyst in 2017 and led product from July 2023 to August 2025. We had to decide how much a manager could learn about a small team without being able to identify who said what.",
-    consequence:"I worked on two parts of that decision. The score had to reflect how far apart the responses were. Then, depending on the size and composition of a team, we had to choose which results a manager could see.",
+    ownership:"I joined as an analyst in 2017 and led product from July 2023 to August 2025. I designed scoring and privacy rules for a survey platform we tested with thousands of employees.",
+    context:"Oct 2017 – Aug 2025",
+    badge:"Analyst to Head of Product",
+    record:"Two teams can both score three out of five. In one, everyone chose three. In the other, half chose one and half chose five. A manager looking at the average would miss the split.",
+    consequence:"I designed the score to reflect how far apart the replies were. But in a small team, showing the split could give away who said what. We used team size and composition to decide which breakdowns a manager could see.",
     turning:"silence", stems:["archeode","personas"]
   },
   archeode:{
     question:"Why did we ship it this way?",
     lead:"The help page promises one thing. A ticket says another. How would you know which one to change?",
-    ownership:"I founded Archeode to make product decisions traceable across tickets, pull requests and conversations. It’s in private pilot.",
+    ownership:"I founded Archeode to trace product decisions across tickets, pull requests and conversations. Watch it flag two conflicting rules before a team changes checkout.",
     context:"Founder · 2025 to present",badge:"Private pilot",
-    record:"A spec usually tells you what the team wanted when it was written. The discussion that changed the plan might be sitting in a pull request three weeks later.",
-    consequence:"Archeode connects those records and lets the team check or correct the decision it reconstructs. When someone proposes a change, they can follow the links out to documentation and product behavior that may need updating.",
+    record:"In this sample checkout project, a team wants returning customers to pay in one click. One document calls for an extra verification step on every EU purchase. Another describes a €30 exemption.",
+    consequence:"Archeode flags the conflict and links back to both sources. The team still has to decide which rule applies. I wanted that disagreement to be visible before anyone changed checkout.",
     stems:["harness","shape"]
   },
   harness:{
     question:"Can an agent change its mind in time?",
     lead:"A refund makes sense when the agent drafts it. Then another operator refunds the order. What stops the first agent?",
-    ownership:"I built a runtime that checks an agent’s evidence before an action and invalidates dependent claims when that evidence changes.",
+    ownership:"I built a runtime that checks an agent’s evidence before it acts. In a strict AgentDojo test, 946 of 949 attempted prompt injections failed.",
+    intro:"I built a runtime that checks the sources behind an AI agent’s decisions. If a source changes, the agent has to revisit the claims that depended on it.",
     context:"Agent infrastructure",badge:"Research prototype",
     record:"A build system already knows what to rebuild when a source file changes. I used that idea to keep track of the relationship between what an agent saw and what it intends to do.",
-    consequence:"An action depends on specific observations. If a source is revoked, the downstream claims become stale. The agent needs fresh evidence before it can proceed. The linked essay traces that rule through an actual workflow.",
+    consequence:"In the acquisition demo, withdrawing one customer data export invalidated 14 steps in the analysis, including the final recommendation. Once the source was renewed, the agent only had to repeat the steps that depended on it.",
     stems:["employee","adaptive"]
   },
   employee:{
@@ -43,7 +44,7 @@ const cases = {
     ownership:"I built a local media player with an editable timeline, then evaluated its predictions on 42 reviewed clips.",
     context:"Applied machine learning",badge:"Open source",
     record:"I separated the timeline of predicted events from the viewer’s rules. Changing a setting doesn’t require another inference pass. A viewer can remove a false match, adjust its boundaries or add an interval the model missed.",
-    consequence:"For one visual category, the experimental check caught 31.9% of annotated time in a small test with only three labeled events across two titles. I kept it out of automatic filtering. The evaluation below explains the limits of that sample.",
+    consequence:"That distinction mattered in testing. A viewer can fix one boundary without having to trust the detector on every other scene. Try moving the start of the blur until it covers only the sign.",
     turning:"misses",stems:["mesh","unscroll"]
   },
   unscroll:{

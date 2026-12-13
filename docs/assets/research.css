@@ -16,7 +16,8 @@
   font-size: clamp(2rem, 3.55vw, 3rem);
   text-wrap: balance;
 }
-.rs-credit {margin-top: .5rem; color: var(--muted)}
+.rs-credit {display:flex; flex-wrap:wrap; gap:.65rem 1.8rem; align-items:center; margin-top:.85rem; color:var(--muted)}
+.rs-credit .text-link {min-height:2.25rem}
 .rs-figure {
   display: grid;
   grid-template-columns: 1.62fr minmax(20rem, 1fr);

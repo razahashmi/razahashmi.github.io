@@ -73,11 +73,13 @@ function researchPage() {
   return `<section class="research narrow-page">
     <header class="rs-heading">
       <h1>Research</h1>
-      <a class="text-link" href="https://sites.google.com/view/cssiclr2022/home" target="_blank" rel="noopener">ICLR 2022 · CSS Workshop ↗</a>
+      <a class="text-link" href="https://iclr.cc/virtual/2022/9080" target="_blank" rel="noopener">ICLR 2022 · CSS Workshop talk ↗</a>
     </header>
     <article class="rs-study">
       <h2>Object Recognition With Help From Background</h2>
-      <p class="rs-credit">Raza Hashmi and Qiang Li</p>
+      <div class="rs-credit"><span>Raza Hashmi and Qiang Li</span>
+        <a class="text-link" href="https://raw.githubusercontent.com/razahashmi/razahashmi.github.io/b743ca591091ce2d458b531a620984a417aa6b3e/files/objectrecognitionBackgroundICLR.pdf" target="_blank" rel="noopener">${icon('download')} Workshop slides · PDF, 16 MB</a>
+      </div>
       <figure class="rs-figure" data-view="scene">
         <div class="rs-print">${researchPrint()}</div>
         <figcaption>
@@ -102,7 +104,7 @@ function researchPage() {
       </div>
       <details class="rs-sources">
         <summary>Where the results come from</summary>
-        <p>In our 2022 workshop presentation, Figure 3.3 compares blurred and original backgrounds. Figures 3.8 and 3.9 show the foreground masks and the accuracy comparison. Figure 3.12 illustrates the association between whales and the sea.</p>
+        <p>In the workshop slides, page 12 compares blurred and original backgrounds (Figure 3.3). Pages 19 and 20 show the foreground masks and the accuracy comparison (Figures 3.8 and 3.9). Page 23 shows why the sea can be a clue that a whale is present (Figure 3.12).</p>
         <p>The drawing above demonstrates that idea. It uses no model predictions.</p>
       </details>
     </article>

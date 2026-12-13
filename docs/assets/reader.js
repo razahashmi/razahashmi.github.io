@@ -60,37 +60,44 @@
       <h3>${safe(p.title)}</h3>${compact ? "" : "<p>" + safe(p.excerpt) + "</p>"}</a>`;
   }
 
+  // Keep the lead still while someone is reading. The four most recent experiments
+  // rotate weekly on return visits. A new publication begins with its own week.
+  const selections = ESSAYS.filter(p => topicOf(p) === "experiments").slice(0, 4);
+  const features = {
+    adaptive: ["adaptive", "Who gets the final cut?", "In a test on 42 clips, my filter missed more than it caught. I wanted viewers to be able to fix a scene without touching the model."],
+    insurance: ["ballast", "Can you insure a layoff?", "What happens when the employer buying the insurance already knows a round of layoffs is coming? Try changing the terms of the contract."],
+    city: ["city", "What made drivers switch to transit?", "My first simulation made every car owner drive. Once I changed that rule, I could test what faster trains meant for 500 residents."],
+    delivery: ["delivery", "Twelve seconds, five minutes", "Two delivery estimates land on opposite sides of a rounding rule. Move the clock and watch what a customer sees at checkout."],
+    harness: ["harness", "An agent’s answer can go stale", "I withdrew one source from an agent’s analysis. Fourteen steps suddenly needed a second look."]
+  };
+  const remember = selections.findIndex(p => p.id === history.state?.featuredEssay);
+  const weeks = selections.length && typeof location !== "undefined"
+    ? Math.max(0, Math.floor((Date.now() - Date.parse(selections[0].date)) / 604800000)) : 0;
+  let selected = remember >= 0 ? remember : weeks % Math.max(1, selections.length);
   function feature(p) {
+    const [project,title,excerpt] = features[p.id] || [null,p.title,p.excerpt];
     return `<div class="rd-feature">
       <a href="${routeFor(p)}" class="rd-lead">
         <div>
-          <span class="rd-caption">Personal essay</span>
-          <h2>${safe(p.title)}</h2>
-          <p>Even sending this very post to an AI for restructuring and grammar checking feels a little like cheating.</p>
+          <span class="rd-caption">Featured experiment${project?" · "+work[project].name:""}</span>
+          <h2>${safe(title)}</h2>
+          <p>${safe(excerpt)}</p>
           <div class="rd-details">${dateLine(p)}<span>${p.minutes} min read</span></div>
+          <span class="text-link">Read the experiment ${icon("forward")}</span>
         </div>
-        <div class="rd-sketch" aria-hidden="true">
-          <svg viewBox="0 0 300 194" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-            <g transform="rotate(-7 145 90)">
-              <path d="M54 19L243 24 241 174 51 171Z" fill="var(--soft)" stroke-opacity=".26"/>
-              <path d="M48 11L236 18 231 169 43 162Z" fill="var(--paper)" stroke-width="1.4"/>
-              <path d="M64 46L218 52M65 67L216 74M64 88L216 94M62 109L215 115M61 130L215 136" opacity=".24"/>
-              <path d="M79 40L127 42M76 42L128 41M81 38L121 44" stroke-width="1.4"/>
-              <text transform="rotate(2 139 90)" x="70" y="88" stroke="none" fill="currentColor" font-family="var(--serif)" font-style="italic" font-size="17">Did I really create this?</text>
-              <path d="M105 93Q122 91 145 94M106 95L143 94" stroke-width="1.5"/>
-              <path d="M68 124q-4 12 3 1t4 2q3-4 6-1t9 0m6 0 14 1m5 1q5-4 9 0t13-2M65 146l28 1m7 1 16-1"/>
-            </g>
-            <g transform="rotate(34 237 108)" stroke-width="1.5">
-              <path d="M231 42h12v113l-6 21-6-21Z" fill="var(--paper)"/>
-              <path d="M232 52h10v98h-10Z" fill="currentColor"/>
-              <path d="M235 57v90" stroke="var(--paper)" stroke-opacity=".7"/>
-              <path d="M234 165h6l-3 11Z" fill="currentColor"/>
-            </g>
-          </svg>
-        </div>
+        ${project ? '<div class="rd-print">'+plate(project)+'</div>' : ""}
       </a>
       ${bookmark(p)}
     </div>`;
+  }
+  function featureStrip() {
+    if (!selections.length) return "";
+    return `<div id="featured-piece">${feature(selections[selected])}</div>
+      ${selections.length > 1 ? `<div class="rd-pager" role="group" aria-label="Featured writing" hidden>
+        <button type="button" data-step="-1" aria-controls="featured-piece" aria-label="Previous experiment">${icon("back")}</button>
+        <span data-current>${selected+1} / ${selections.length}</span>
+        <button type="button" data-step="1" aria-controls="featured-piece" aria-label="Next experiment">${icon("forward")}</button>
+      </div>` : ""}`;
   }
 
   // Search plain text, including the contents of tables, without indexing URLs or HTML tags.
@@ -128,7 +135,7 @@
     const query = normalize(value.trim().replace(/\s+/g, " "));
     const matching = all().filter(p => {
       if (key === "saved" && !saved.has(p.id)) return false;
-      if (key === "all" && !query && p.id === "imposter") return false;
+      if (key === "all" && !query && p === selections[selected]) return false;
 
       if (Object.hasOwn(topics,key) && topicOf(p) !== key) return false;
       if (!query) return true;
@@ -150,7 +157,7 @@
     if(key==="personal"||key==="building")key="essays";
     key = Object.hasOwn(labels, key) ? key : "all";
     const query = history.state?.readerSearch || "";
-    const lead = byId("imposter");
+    const lead = selections[selected];
     return `<div class="rd-archive" data-rd-filter="${key}">
       <div class="rd-head">
         <h1>Writing</h1>
@@ -163,7 +170,7 @@
         `<a href="${route(k)}"${k === key ? ' aria-current="page"' : ''}>${label}${k === "saved" ? ' <span data-rd-count>' + countSaved() + '</span>' : ''}</a>`
       ).join("")}</nav>
       ${descriptions[key]?`<p class="section-description">${descriptions[key]}</p>`:''}
-      ${lead && key === "all" ? '<div data-rd-lead' + (query ? ' hidden' : '') + '>' + feature(lead) + '</div>' : ""}
+      ${lead && key === "all" ? '<div data-rd-lead' + (query ? ' hidden' : '') + '>' + featureStrip() + '</div>' : ""}
       <div data-rd-results>${results(key, query)}</div>
       <div class="rd-foot"><a href="/feed.xml" target="_blank" rel="noopener">Subscribe via RSS</a></div>
       <span class="rd-sr" role="status" data-rd-note></span>
@@ -446,6 +453,21 @@
       catch { /* Search still works when history updates are unavailable. */ }
     };
     if (field) {
+      const pager = root.querySelector(".rd-pager");
+      if (pager) {
+        pager.hidden = false;
+        pager.onclick = event => {
+          const button = event.target.closest("[data-step]");
+          if (!button) return;
+          selected = (selected + Number(button.dataset.step) + selections.length) % selections.length;
+          const post = selections[selected];
+          root.querySelector("#featured-piece").innerHTML = publicLinks(feature(post));
+          pager.querySelector("[data-current]").textContent = (selected + 1) + " / " + selections.length;
+          root.querySelector("[data-rd-note]").textContent = "Featured experiment " + (selected+1) + " of " + selections.length + ". " + post.title;
+          history.replaceState({...history.state, featuredEssay:post.id}, "");
+          update();
+        };
+      }
       field.oninput = update;
       try {
         const transfer = JSON.parse(sessionStorage.getItem("rh-next-search"));

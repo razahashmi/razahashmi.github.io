@@ -27,19 +27,95 @@ function homePage(){
   </section>
   ${homeExperiments()}
   <section class="notes section">
-    <div class="split-line"><h2>Essays</h2><a href="#writing/essays" class="text-link">All essays ${icon('forward')}</a></div>
+    <div class="split-line"><h2>Selected writing</h2><a href="#writing" class="text-link">All writing ${icon('forward')}</a></div>
     <div class="reading-pair"><a class="personal-essay" href="#essay/personas">
       ${texture('From the archive · March 2025')}
       <h3>Two paths to class.<br>One always drew a crowd.</h3>
       <p>At LUMS I kept wondering why people chose one of two almost identical paths. Years later I gave 300 simulated readers a choice of their own.</p><span class="text-link">Read the essay ${icon('forward')}</span></a>
-      <div class="recent">${['imposter','trolley','valet'].map(id=>postRow(essayFor(id),true)).join('')}</div>
+      <div class="recent">${ESSAYS.filter(p=>p.id!=='personas').slice(0,3).map(p=>postRow(p,true)).join('')}</div>
     </div>
   </section>
   <section class="correspondence section">
     <h2>Compare notes</h2>
-    <p>I’m working on how personal assistants learn from corrections across devices. I’d love to hear what you’d want yours to remember.</p>
-    <a class="text-link" href="mailto:razahashmi93@gmail.com?subject=MeshLM%20and%20memory">Get in touch ${icon('mail')}</a>
+    <p>For MeshLM, I’m collecting examples of instructions that should expire. What’s one thing you’d tell an assistant on your phone that it should forget by the time you open your laptop?</p>
+    <a class="text-link" href="mailto:razahashmi93@gmail.com?subject=MeshLM%20and%20memory">Send an example ${icon('mail')}</a>
   </section>`;
+}
+function projectHighlights(id){
+  if(id==='shape'){
+    const roles=[
+      ['Technical & Data Analyst','Oct 2017 – Sep 2019','Ran early client deployments and defined how survey answers flowed into reports.'],
+      ['Product Innovation Manager','Sep 2019 – May 2021','Designed a scoring method that could distinguish agreement from a split vote.'],
+      ['Technical Product Lead','May 2021 – Jun 2023','Designed privacy rules and led work on reporting permissions.'],
+      ['Head of Product','Jul 2023 – Aug 2025','Led engineering, design and QA as we expanded reporting across regions.']
+    ];
+    return `<section class="career" aria-label="My roles at SHAPE Global"><ol>
+      ${roles.map(([role,dates,detail])=>`<li><span>${dates}</span><h2>${role}</h2><p>${detail}</p></li>`).join('')}
+    </ol></section>`;
+  }
+  if(id==='archeode')return `<figure id="walkthrough" class="walkthrough">
+    <figcaption><h2>One click, two conflicting rules</h2><span>Sample checkout project · 46 seconds · Silent</span></figcaption>
+    <video id="checkout-film" controls playsinline preload="metadata" aria-label="Archeode product walkthrough" aria-describedby="checkout-story" poster="/images/archeode-checkout.webp"
+      src="/files/archeode-checkout.mp4" width="1920" height="1080">
+      <a href="/files/archeode-checkout.mp4">Open the walkthrough</a>
+    </video>
+    <div class="chapters" role="group" aria-label="Play from a chapter" hidden>
+      ${[[0,'Product map'],[15,'Inspect checkout'],[23,'Propose a change'],[30,'Review the conflict']].map(([t,label])=>
+        `<button type="button" data-seek="${t}" aria-controls="checkout-film"><span>0:${String(t).padStart(2,'0')}</span> ${label}</button>`).join('')}
+    </div>
+    <details id="checkout-story"><summary>Read the walkthrough</summary>
+      <p>The map connects Hosted Checkout to saved cards and authentication. When a source changes, Archeode preserves the team’s description of the feature and marks the discrepancy for review.</p>
+      <p>I propose letting returning customers pay with a saved card in one click. The review finds two blockers. One is a conflict between the documents about when buyers need extra verification. The plan links to the sources and asks the team to resolve the conflict before approval.</p>
+    </details>
+  </figure>`;
+  if(id==='harness')return `<section class="finding" aria-label="AgentDojo benchmark">
+    <div><div class="eyebrow">AgentDojo v1.2.2</div><h2>946 of 949</h2><p>prompt injection attempts failed</p></div>
+    <div><h3>What got through?</h3>
+      <p>In strict mode, three attacks succeeded. Two changed what the agent said. The third slipped extra travel details into a message the agent had permission to send.</p>
+      <a class="text-link" href="#essay/harness">Read the benchmark and its limits ${icon('forward')}</a>
+    </div></section>`;
+  if(id==='adaptive')return `<section class="finding" aria-label="Adaptive Censor evaluation">
+    <div><div class="eyebrow">42 reviewed clips</div><h2>44.8% less</h2><p>time incorrectly filtered</p></div>
+    <div><h3>Why I left the extra check off</h3>
+      <p>An experimental crop check reduced false alarms for nudity without losing any of the time the detector had correctly flagged. Even then, only <strong>35.3%</strong> of filtered time was correct, and it caught just <strong>31.9%</strong> of the time reviewers marked.</p>
+      <p>Those clips contained only three labeled events across two titles. I kept the check disabled in the preview.</p>
+      ${crossLink('https://github.com/razahashmi/Adaptive-Censor/blob/main/LIMITATIONS.md','Read the evaluation limits ↗')}
+    </div></section>`;
+  return '';
+}
+function setupWalkthrough(){
+  const video=document.querySelector('#walkthrough video');
+  if(!video)return;
+  const chapters=document.querySelector('#walkthrough .chapters');
+  chapters.hidden=false;
+  function playAt(t){
+    video.currentTime=t;
+    video.play().catch(()=>video.focus());
+  }
+  chapters.onclick=e=>{
+    const jump=e.target.closest('[data-seek]');
+    if(jump)playAt(Number(jump.dataset.seek));
+  };
+  document.querySelector('a[href="#walkthrough"]').onclick=()=>playAt(0);
+}
+function contribution(id){
+  const mail=(subject,label)=>crossLink('mailto:razahashmi93@gmail.com?subject='+encodeURIComponent(subject),label+' '+icon('mail'));
+  let body='';
+  if(id==='adaptive')body=`<div><h2>Try a clean Windows install</h2>
+    <p>Use the CPU preview on a clean Windows machine with Python 3.13. Run the controls demo and restart the player. Tell me your Windows version, setup time and the first step that gave you trouble.</p>
+    <div class="actions">${crossLink('https://github.com/razahashmi/Adaptive-Censor/releases/tag/v0.3.0-preview.1','Windows preview ↗')}${mail('Adaptive Censor installation report','Send a report')}</div></div>
+    <div><h2>Test without a mouse</h2>
+    <p>With a keyboard and screen reader, import a clip, change a rule and report a mistake. Where did focus disappear or a control go unannounced?</p>
+    ${crossLink('https://github.com/razahashmi/Adaptive-Censor/blob/main/docs/STARTER_TASKS.md','Browse starter tasks on GitHub ↗')}</div>`;
+  if(id==='harness')body=`<div><h2>Give the agent a harder case</h2>
+    <p>Describe a fictional approval where a record changes midway through. Which action should stop, and which action should still go ahead? Leave out customer data.</p>
+    ${mail('A test case for Harness Ultra','Suggest a scenario')}</div>`;
+  if(id==='employee')body=`<div><h2>What would stop a release on your team?</h2>
+    <p>Give me two examples of a failed check. In one, the agent should interrupt someone immediately. In the other, it should wait. Tell me which detail changes your decision. Made-up examples are welcome.</p>
+    ${mail('Release checks for Employee Harness','Send a pair of examples')}</div>`;
+  if(!body)return '';
+  return `<section id="contribute" class="contribute" aria-label="Collaborate on ${work[id].name}">
+    <div class="eyebrow">Work with me</div><div class="asks">${body}</div></section>`;
 }
 function caseEvidence(id){
   if(id==='shape')return `<section class="shape-proof" aria-labelledby="shape-scale">
@@ -79,16 +155,17 @@ function projectPage(id,filter){
    <nav class="crumbs"><a href="${back}">${icon('back')} ${path?.tag||(filter==='open'?'Open source':'All work')}</a>
     <a href="#map/${id}">${icon('net')} Show on map</a></nav>
    <header class="case-head"><div>${texture(p.name+' · '+c.badge)}<h1>${titleInk(c.question)}</h1>
-    <p>${c.ownership}</p>${projectTools(id)}</div>${plate(id)}</header>
+    <p>${c.intro||c.ownership}</p>${projectTools(id)}</div>${plate(id)}</header>
+    ${projectHighlights(id)}
     <div class="case-story"><aside><h2>${p.name}</h2><p>${c.context}</p>
       <a class="text-link" href="mailto:razahashmi93@gmail.com?subject=${encodeURIComponent(p.name)}">Discuss this project</a>
     </aside><div class="case-body">
     <p>${c.record}</p>
-    ${renderDemo(id)}
+    ${id==='archeode'?'':renderDemo(id)}
     <p>${c.consequence}</p>
     ${turn&&id!=='shape'?`<div class="case-aside">${texture(tagIcon('discovery')+' What changed my mind')}<h3>${turn[0]}</h3><p>${turn[1]}</p></div>`:''}
     </div></div>
-    ${caseEvidence(id)}${ideaFootnote(id)}<div class="case-links"><h2>${path&&next?'Continue in '+path.title.toLowerCase():'Related projects'}</h2>${more.map(x=>linkedProject(x,id,x===next?filter:'')).join('')}</div>
+    ${contribution(id)}${caseEvidence(id)}${ideaFootnote(id)}<div class="case-links"><h2>${path&&next?'Continue in '+path.title.toLowerCase():'Related projects'}</h2>${more.map(x=>linkedProject(x,id,x===next?filter:'')).join('')}</div>
    </article>`;
 }
 function turnsPage(){
@@ -104,7 +181,7 @@ function aboutPage(){
   const dates=[
     ['2025 to present','Founder, Archeode','I’m building a way to recover the reasoning behind product changes.','archeode'],
     ['2024–2025','Product Manager, World Flourishing Organization','I helped design a global assessment framework for organizational health.'],
-    ['2017–2025','SHAPE Global','I joined as a technical and data analyst, became Technical Product Lead in 2021 and served as Head of Product from July 2023 to August 2025.','shape'],
+    ['2017–2025','SHAPE Global','I started as a technical and data analyst, then became Product Innovation Manager and Technical Product Lead. I served as Head of Product from July 2023 to August 2025.','shape'],
     ['2012–2016','Economics, LUMS','My curiosity about how people make decisions started here.','personas']
   ];
   return `<section class="narrow-page about-page">
@@ -114,7 +191,7 @@ function aboutPage(){
     <img src="/images/profile.jpeg" alt="Raza Hashmi"></div>
    <h2>Where I’ve worked and studied</h2>
    ${dates.map(([years,title,desc,id])=>`<div class="timeline-line"><span class="meta">${years}</span><div><h3>${id?'<a href="#project/'+id+'">'+title+'</a>':title}</h3><p>${desc}</p></div></div>`).join('')}
-   <div class="contact"><h2>Working together</h2><p>I’d love to compare notes on how people correct AI assistants, test an agent’s judgment, or decide what deserves their attention. Send me an example that surprised you.</p>
+   <div class="contact"><h2>Working together</h2><p>You can <a href="/project/adaptive/#contribute">test Adaptive Censor with a screen reader</a> or <a href="/project/harness/#contribute">suggest a decision for Harness Ultra to check</a>. I’d also love to hear about a product decision you’re struggling to reconstruct.</p>
    <div class="actions"><a class="btn solid" href="mailto:razahashmi93@gmail.com">${icon('mail')} Email me</a>
    <a class="btn" href="/files/RESUME_Raza_Hashmi.pdf" download="Raza-Hashmi-CV.pdf">${icon('download')} Download CV</a></div></div>
   </section>`;

@@ -163,6 +163,28 @@ def static_checks():
 
 
 class LocalFiles(SimpleHTTPRequestHandler):
+    def send_head(self):
+        # SimpleHTTPRequestHandler ignores byte ranges. Support the open-ended
+        # requests Chromium uses to seek in the walkthrough on GitHub Pages.
+        start = re.fullmatch(r"bytes=(\d+)-", self.headers.get("Range", ""))
+        path = Path(self.translate_path(self.path))
+        if not start or path.suffix != ".mp4" or not path.is_file():
+            return super().send_head()
+        offset = int(start[1])
+        length = path.stat().st_size
+        if offset >= length:
+            self.send_error(416)
+            return None
+        self.send_response(206)
+        self.send_header("Content-Type", "video/mp4")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Range", f"bytes {offset}-{length-1}/{length}")
+        self.send_header("Content-Length", str(length-offset))
+        self.end_headers()
+        stream = path.open("rb")
+        stream.seek(offset)
+        return stream
+
     def copyfile(self, source, outputfile):
         try:
             super().copyfile(source, outputfile)
@@ -230,13 +252,43 @@ def smoke(pages, required):
                                 page.locator('button[data-choice="gate"][value="1"]').click()
                                 page.get_by_text("9 / 9", exact=True).first.wait_for()
                             if route == "/research/":
+                                page.locator('a[href$="/objectrecognitionBackgroundICLR.pdf"]').wait_for()
                                 page.locator('button[data-layer="context"]').click()
                                 page.locator('button[data-layer="context"][aria-pressed="true"]').wait_for()
+                            if route == "/project/shape/":
+                                check(page.locator(".career li").count() == 4, "Missing SHAPE roles")
+                                page.locator(".career li:last-child").get_by_text("Jul 2023 – Aug 2025").wait_for()
+                            if route in {"/project/adaptive/", "/project/harness/", "/project/employee/"}:
+                                if route != "/project/employee/":
+                                    page.locator(".finding h2").wait_for()
+                                page.locator('a[href="#contribute"]').click()
+                                page.locator('#contribute a[href^="mailto:"]').wait_for()
                             if route == "/project/archeode/":
+                                page.locator('a[href="#walkthrough"]').click()
+                                page.wait_for_function("() => document.querySelector('video').readyState >= 2")
+                                page.locator('button[data-seek="30"]').click()
+                                page.wait_for_function("""() => {
+                                    const v = document.querySelector('video');
+                                    return v.currentTime >= 30 && !v.paused && !v.seeking && v.readyState >= 2;
+                                }""")
+                                page.locator("#checkout-story summary").click()
+                                page.locator("#checkout-story p").first.wait_for()
+                            if route == "/notes/five-minutes/":
                                 page.locator('button[data-choice="cutoff"][value="1"]').click()
                                 page.locator('button[data-choice="cutoff"][aria-pressed="true"][value="1"]').wait_for()
                             if route == "/writing/":
+                                lead = page.locator(".rd-lead")
+                                original = lead.get_attribute("href")
+                                page.locator('button[data-step="1"]').click()
+                                current = lead.get_attribute("href")
+                                check(current != original, "Featured experiment did not advance")
+                                check(page.locator(f'.rd-row a[href="{current}"]').count() == 0,
+                                      "Featured experiment repeated in the reading list")
+                                page.locator(f'.rd-row a[href="{original}"]').wait_for()
+                                page.locator('button[data-step="-1"]').click()
+                                check(lead.get_attribute("href") == original, "Previous experiment did not return")
                                 page.locator('input[type="search"]').fill("zzzznotfound")
+                                check(lead.is_hidden(), "Featured experiment still shown during a search")
                                 page.locator(".rd-empty").wait_for()
                         except Error as exc:
                             errors.add(f"{width} {route}: {str(exc)[:250]}")

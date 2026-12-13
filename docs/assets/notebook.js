@@ -57,9 +57,3 @@ const caseHeadlines={
   ballast:'The employer knew first'
 };
 for(const [id,headline] of Object.entries(caseHeadlines))cases[id].question=headline;
-Object.assign(cases.shape,{
-  context:'SHAPE Global · 2017–2025',
-  ownership:'I designed scoring and privacy rules for employee surveys, then led the team that built reporting across divisions and regions. We validated the platform with thousands of employees.',
-  record:'Two managers can both see a team score of three out of five. One team agreed on three. In the other, half chose one and half chose five. I wanted managers to see that split without being able to work out who gave which answer.',
-  consequence:'I designed the scoring and privacy rules together. Team size and composition determined which breakdowns a manager could see. As Head of Product, I worked with engineering, design and QA to extend that reporting from a single team to whole organizations.'
-});

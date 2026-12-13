@@ -40,6 +40,54 @@
 .aside-note {display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .75rem; border-top:1px solid var(--rule); padding:1.55rem 0 .45rem;font:400 1.58rem/1.2 var(--serif)}
 .aside-note span {font:400 1.45rem/1 Caveat,cursive;color:var(--annotation)}
 .aside-note .glyph {color:var(--accent)}
+/* Role history, project results and ways to participate. */
+.career, .finding, .walkthrough, .contribute { padding:2.15rem 0; border-top:1px solid var(--rule); scroll-margin-top:1.5rem }
+.career ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,1fr) }
+.career li { padding-right:1.4rem; position:relative; padding-top:1.22rem }
+.career li::before,.career li::after { position:absolute; top:.3rem; content:""; background:var(--rule); height:1px; width:100%; left:0 }
+.career li:last-child::before {display:none}
+.career li::after { background:var(--accent); width:.58rem; height:.58rem; border-radius:50%; top:0; box-shadow:0 0 0 .27rem var(--paper) }
+.career li:last-child::after { border-radius:0; transform:rotate(45deg) }
+.career li span { color:var(--muted); font-size:.87rem }
+.career li h2 { font-size:clamp(1.36rem,2.05vw,1.62rem); margin:.6rem 0; line-height:1.12; letter-spacing:-.025em }
+@media(min-width:901px){ .career li h2 { min-height:2.24em } }
+.career li p {font-size:.95rem; line-height:1.5}
+.finding { display:grid; grid-template-columns:32% minmax(0,1fr); gap:1.3rem 5%; align-items:start }
+.finding h2 { color:var(--accent); font-size:clamp(2.7rem,4.85vw,4.1rem); margin:.8rem 0 .1rem; line-height:1; font-variant-numeric:lining-nums }
+.finding h3,.contribute h2 {margin:0 0 .65rem; font-size:clamp(1.65rem,2.9vw,2.15rem)}
+.finding p+p { margin-top:.65rem }
+.finding .text-link,.contribute .actions,.contribute p+.text-link { margin-top:.8rem }
+.finding strong { color:var(--ink); font-weight:600 }
+.asks {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:1.8rem 6%; margin-top:1.15rem}
+.asks>div:only-child {max-width:43rem}
+.asks .actions {gap:.8rem 1.5rem}
+.contact a:not(.btn) {text-decoration:underline; color:var(--accent); text-underline-offset:.19em}
+.walkthrough figcaption {display:flex; gap:.8rem; flex-wrap:wrap; justify-content:space-between; align-items:baseline; margin-bottom:1.25rem}
+.walkthrough h2 {font-size:clamp(1.9rem,3.5vw,2.6rem)}
+.walkthrough figcaption span {font-size:.93rem;color:var(--muted)}
+.walkthrough video {display:block; border:1px solid var(--rule); width:100%; height:auto; aspect-ratio:16/9; background:var(--soft)}
+.chapters:not([hidden]) {display:flex; gap:.1rem 1rem; flex-wrap:wrap; justify-content:space-between; margin:.45rem 0; border-bottom:1px solid var(--rule); padding-bottom:.5rem}
+.chapters button {font-size:.95rem; padding:.58rem 0; min-height:2.75rem; text-align:left}
+.chapters button:hover {text-decoration:underline; text-underline-offset:.22rem}
+.chapters span {font:500 .88rem var(--mono); margin-right:.26rem; color:var(--accent)}
+.walkthrough summary {width:fit-content; color:var(--accent); cursor:pointer; padding:.65rem 0}
+.walkthrough details p {max-width:46rem; margin:.55rem 0}
+@media(max-width:900px){
+  .career ol {display:block}
+  .career li {padding:0 0 1.3rem 1.6rem}
+  .career li:last-child {padding-bottom:0}
+  .career li::before {left:.26rem; top:.65rem; height:100%; width:1px}
+  .career li::after {top:.43rem}
+  .career li h2 {margin:.2rem 0}
+  .chapters:not([hidden]) {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .career,.finding,.contribute,.walkthrough {padding:1.65rem 0}
+  .finding {grid-template-columns:1fr}
+  .finding h2 {margin-top:.58rem}
+  .chapters span {display:block}
+  .chapters button {font-size:.9rem}
+}
 /* Archive and reading */
 .rd-archive .rd-head {margin-bottom:1.6rem}
 .rd-archive .rd-topics {display:flex; flex-wrap:wrap; gap:.25rem clamp(1.05rem,2.8vw,2.7rem); font-size:1.02rem}
@@ -101,10 +149,8 @@ body[data-page=note] .rd-bar {max-width:42rem}
   .rd-article .check[data-check=adaptive] .check-options {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:375px){
-  .rd-archive .rd-row .rd-interactive {display:none}
-  .rd-archive[data-rd-filter=all] .rd-row .rd-interactive,
-  .rd-archive[data-rd-filter=saved] .rd-row .rd-interactive {display:block;margin-top:.3rem}
-  .rd-archive .rd-row .rd-interactive::before {content:none}
-  .rd-archive .rd-row .rd-details {align-items:flex-start}
+  .rd-archive .rd-row .rd-details {font-size:.8rem}
+  .rd-archive .rd-row .rd-details > span:last-child {white-space:normal}
+  .rd-archive .rd-row .rd-interactive {font-size:inherit}
   .rd-archive .rd-row .rd-details > * + *::before {margin-inline:.33rem}
 }

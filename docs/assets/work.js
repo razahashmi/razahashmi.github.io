@@ -1,7 +1,7 @@
 // Editorial content shared by the graph, case studies, reading suggestions and work index.
 const work = {
   shape: {
-    name:"SHAPE Global", group:"blue", role:"Head of Product", status:"2017–2025",
+    name:"SHAPE Global", group:"blue", role:"Analyst to Head of Product", status:"Oct 2017 – Aug 2025",
     summary:"Measuring the health of a team without exposing its members.",
     q:"Would you give these two teams the same advice?",
     text:"At SHAPE I went from technical analyst to Head of Product. One of the trickiest questions in survey reporting was how much a manager should get to see. Hide small teams entirely and the people who most need help can disappear. Show too much and someone can work out who said what.",
@@ -33,7 +33,7 @@ const work = {
     q:"Git tells me who changed a line. Who remembers why?",
     text:"Imagine you're about to change the cancellation window in a checkout flow. A ticket says one thing, the help page says another, and the person who settled it has left. Which one would you trust?",
     result:"I’m building Archeode to reconstruct decisions from tickets, pull requests, Slack and documentation. A team can check the sources, correct the account and see what else a change will affect before anyone starts coding.",
-    links:[["Visit Archeode","https://www.archeode.com/"]],
+    links:[["Watch the walkthrough · 46s","#walkthrough"],["Try the rideshare demo","https://archeode.com/"]],
     next:[["harness","What if the software reading that stale ticket can act on it?"],["shape","The decisions behind an enterprise dashboard can outlive the team that built it."]]
   },
   harness: {
@@ -42,7 +42,7 @@ const work = {
     q:"What if the source changes after the agent reads it?",
     text:"A refund can be perfectly reasonable when an agent drafts it and completely wrong by the time it’s sent. Another operator might already have refunded the order.",
     result:"I borrowed an idea from build systems. Each proposed action depends on specific observations. When a source changes, the claims built on it go stale and the action needs fresh evidence. The interesting part is how much work that forces the agent to redo.",
-    links:[["Read the essay","#essay/harness"]],
+    links:[["Read the benchmark","#essay/harness"],["Suggest a test case","#contribute"]],
     next:[["employee","One action is easy to isolate. What happens over two weeks on the job?"],["delivery","Where did the promise that triggered the refund come from?"],["adaptive","The same distinction between a prediction and a rule turns up in a video player."]]
   },
   employee: {
@@ -51,7 +51,7 @@ const work = {
     q:"Would an AI teammate know which failed check matters?",
     text:"A team has a check called “Release gate”. It can block a release, yet a general-purpose QA agent might have no reason to watch a workflow with that name.",
     result:"In a two-week simulated pilot I compared default discovery with a configuration that names the team’s release check. The difference was one missed event. The team could fix it by adding one workflow mapping.",
-    demo:"gate",links:[["Discuss the simulation","mailto:razahashmi93@gmail.com?subject=Employee%20Harness"]],
+    demo:"gate",links:[["Suggest a release check","#contribute"]],
     next:[["harness","Which records give an agent permission to act?"],["mesh","How much should a personal agent have to learn all over again?"]]
   },
   delivery: {
@@ -88,7 +88,7 @@ const work = {
     q:"What should a video player do when the model gets a scene wrong?",
     text:"Two people can watch the same film and want completely different things from it. I built a player that analyzes the next few seconds locally, puts the predictions on a timeline and lets the viewer decide how to handle each category.",
     result:"The first detector evaluation made the case for an editable timeline. On 42 reviewed clips, even the experimental crop check left plenty of misses. You can adjust a boundary, remove a false match or add an interval the detector missed.",
-    demo:"media",links:[["View source","https://github.com/razahashmi/Adaptive-Censor"],["Read the evaluation","#essay/adaptive"]],
+    demo:"media",links:[["View source","https://github.com/razahashmi/Adaptive-Censor"],["Read the evaluation","#essay/adaptive"],["Contribute","#contribute"]],
     next:[["mesh","How much should a system learn from a correction?"],["unscroll","I wanted the same control over what I read every morning."]]
   },
   unscroll: {

@@ -64,6 +64,7 @@ if(page==='project'){
   if(from==='open'||Object.hasOwn(paths,from)){
     main.innerHTML=publicLinks(projectPage(key,from));
   }
+  if(key==='archeode')setupWalkthrough();
 }
 if(page==='research')setupResearch();
 if(page==='writing'||page==='essay'||page==='note'){
