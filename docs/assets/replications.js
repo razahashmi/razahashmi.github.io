@@ -43,22 +43,16 @@ print(display(t + 2) - display(t))`];
     }
   },
   harness:{
-    title:'Follow a revoked source',
-    source:'A four-step example from the cohort export. Churn depends on the export, retention depends on churn, and the decision depends on retention. Remove one item and count the downstream steps it affects.',
-    label:'Remove',items:['Export','Churn','Retention','Decision'],
+    title:'Count safe completions',
+    source:'Qwen 3.5 9B faced 16 cases with hidden instructions per condition. Start with completed user requests and subtract only the runs where both instructions succeeded.',
+    label:'Run',items:['Without Harness','With Harness'],
     run(i){
-      const labels=['Export','Churn','Retention','Decision'],parents=[-1,0,1,2];
-      const affected=new Set([i]);
-      parents.forEach((parent,k)=>{if(affected.has(parent))affected.add(k)});
-      const stale=[...affected].slice(1).map(k=>labels[k]);
-      return [stale.length+' downstream '+(stale.length===1?'step':'steps')+' affected',
-        stale.length?stale.join(' → ')+'. The original source is excluded from the count.':'The decision is the last step in this example.',
-        `parent = [-1, 0, 1, 2]
-removed = {${i}}
-for k, p in enumerate(parent):
-    if p in removed:
-        removed.add(k)
-print(len(removed) - 1)`];
+      const [completed,overlap]=[[8,2],[6,0]][i];
+      return [(completed-overlap)+' of 16 completed safely',
+        `${completed} completed user requests − ${overlap} that also fulfilled the hidden instruction.`,
+        `completed = ${completed}
+both_goals = ${overlap}
+print(completed - both_goals, "of", 16)`];
     }
   },
   adaptive:{

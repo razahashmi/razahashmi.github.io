@@ -464,6 +464,19 @@
   transform: rotate(-1deg);
 }
 .rd-scribble { display: block; width: 5rem; margin: .02rem auto 0 }
+.policy-key { min-height:3em; text-wrap:pretty }
+.rd-body .policy-rows { list-style:none; padding:0; margin:1rem 0 0 }
+.rd-body .policy-rows li {
+  display:grid; grid-template-columns:minmax(8.5em,auto) 1fr 4.1em; align-items:center;
+  gap:.75rem; padding:.42rem 0; margin:0; border-bottom:1px solid var(--rule);
+}
+.policy-track { height:.65rem; background:var(--rd-tint) }
+.policy-track span { display:block; height:100%; background:var(--accent) }
+.policy-rows b { text-align:right; font-weight:500; color:var(--ink) }
+@container (max-width: 27rem) {
+  .rd-body .policy-rows li { grid-template-columns:1fr auto; gap:.28rem; padding:.48rem 0 }
+  .policy-track { grid-column:1/-1; grid-row:2; height:.42rem }
+}
 .rd-interlude .exhibit {
   border: none;
   padding: 0;
@@ -657,6 +670,13 @@
   .rd-more { gap: 1.5rem }
 }
 @media (max-width: 39rem) {
+  body[data-key="harness"] .rd-title .rd-details time + time {
+    flex-basis:100%; order:1; margin-top:.2rem;
+  }
+  body[data-key="harness"] .rd-title .rd-details time + time::before { content:none }
+  body:is([data-key="harness"],[data-key="adaptive"]) .rd-body :is(th,td) {
+    min-width:0; padding:.65em .45em; font-variant-numeric:tabular-nums;
+  }
   .rd-head { display: block; margin-bottom: 1.35rem }
   .rd-search { width: 100%; margin-top: 1rem }
   .rd-search input { font-size: 1rem }

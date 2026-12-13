@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="/assets/base.css?v=5e0cd9406d">
   <link rel="stylesheet" href="/assets/map.css?v=f2d227fd22">
   <link rel="stylesheet" href="/assets/demos.css?v=cbc190039b">
-  <link rel="stylesheet" href="/assets/reader.css?v=fc2c0ff040">
+  <link rel="stylesheet" href="/assets/reader.css?v=0824d56fa8">
   <link rel="stylesheet" href="/assets/paper.css?v=512a1f01b6">
   <link rel="stylesheet" href="/assets/home.css?v=f5602397eb">
   <link rel="stylesheet" href="/assets/edition.css?v=38c2c06c83">
@@ -45,18 +45,18 @@
       if(['pine','wine','cobalt'].includes(ink))page.dataset.ink=ink;
     } catch {}
   </script>
-  <script defer src="/assets/essays.js?v=0c91641c0f"></script>
-  <script defer src="/assets/work.js?v=1fc7b34f29"></script>
+  <script defer src="/assets/essays.js?v=b3798c1e54"></script>
+  <script defer src="/assets/work.js?v=c43b637e5b"></script>
   <script defer src="/assets/common.js?v=416610edfd"></script>
-  <script defer src="/assets/stories.js?v=e8f8d0dcc4"></script>
-  <script defer src="/assets/ideas.js?v=987ced7bf9"></script>
+  <script defer src="/assets/stories.js?v=fecfec8395"></script>
+  <script defer src="/assets/ideas.js?v=0b4537fe6a"></script>
   <script defer src="/assets/map.js?v=da8c626d69"></script>
   <script defer src="/assets/demos.js?v=89631b9cad"></script>
-  <script defer src="/assets/notebook.js?v=1ccc4e5c3e"></script>
-  <script defer src="/assets/replications.js?v=af9113517e"></script>
+  <script defer src="/assets/notebook.js?v=aba9c3667f"></script>
+  <script defer src="/assets/replications.js?v=d775cb64f4"></script>
   <script defer src="/assets/research.js?v=40a8ebd82b"></script>
-  <script defer src="/assets/reader.js?v=6873ba75cd"></script>
-  <script defer src="/assets/pages.js?v=f45f7cc5a8"></script>
+  <script defer src="/assets/reader.js?v=fc0e1da6b2"></script>
+  <script defer src="/assets/pages.js?v=5d352f9137"></script>
   <script defer src="/assets/home.js?v=a7811c764a"></script>
   <script defer src="/assets/start.js?v=7df3c31d08"></script>
 </head>
@@ -90,7 +90,7 @@
         </div>
       </details>
       <button class="bare" id="theme" aria-label="Switch theme"></button>
-      <a class="cv" href="/files/RESUME_Raza_Hashmi.pdf?v=fd120ef6fb" download="Raza-Hashmi-CV.pdf" title="Download CV (PDF)"><span data-icon="download"></span>CV</a>
+      <a class="cv" href="/files/RESUME_Raza_Hashmi.pdf?v=4cca3430b7" download="Raza-Hashmi-CV.pdf" title="Download CV (PDF)"><span data-icon="download"></span>CV</a>
       <button class="bare phone" id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu" data-icon="menu"></button>
     </div>
   </header>
@@ -247,10 +247,48 @@ print(len(blur - sign), len(sign - blur))</code></pre></details></div>
 <p>Analysis runs ahead of playback, by default 30 seconds ahead, in six-second chunks. A file starts playing once about six seconds are ready, and if analysis falls behind, the player pauses before content it hasn't checked rather than play it. A buffer absorbs slow moments; it can't rescue a machine that is slower than playback overall.</p>
 <p>The models are local: speech recognition for words and their timing, an anatomy detector for regions, image-text similarity for suggestions, and an optional local vision-language model to check scenes. Scene suggestions don't filter anything until you confirm them.</p>
 <h2>What the evidence says</h2>
-<p>There are two questions here, and they have different answers.</p>
-<p><strong>Does the software do what the rules say?</strong> Mostly, yes. The release passed 223 runtime tests (seven skipped for optional training dependencies), all 53 browser-module tests, and checks of installation, feedback, export and restart, with CI on GitHub. In a short CPU diagnostic, one Ryzen 9 9950X3D processed 26 seconds of media in 11.84 seconds, startup included. That is one machine and five short clips, not a hardware requirement.</p>
-<p><strong>Do the detectors find the right content?</strong> Not reliably. In the latest comparison on 42 human-reviewed clips, an experimental crop check cut wrongly filtered nudity time by 44.8% without losing any of what was caught. Even with it, only 35.3% of the filtered time was correct, and the filter caught 31.9% of what it should have, from just three labeled events across two titles. That crop check isn't enabled in this release. No new detector has qualified for automatic filtering, the scene classifier's automatic thresholds stay off, and there is no 95% accuracy claim. The <a href="https://github.com/razahashmi/Adaptive-Censor/blob/main/LIMITATIONS.md" rel="noopener noreferrer" target="_blank">limitations page</a> has the details.</p>
-<p>I would rather publish that gap than a demo that hides it. The controls are useful even when a detector is wrong, because the timeline can be checked and fixed. The detectors are the part that needs work.</p>
+<p>The release passed 223 runtime tests (seven skipped for optional training dependencies), all 53 browser-module tests, and checks of installation, feedback, export and restart, with CI on GitHub. In a short CPU diagnostic, one Ryzen 9 9950X3D processed 26 seconds of media in 11.84 seconds, startup included. Those tests tell me how the player handles a rule. To see whether it picks the right scenes, I needed human reviewers.</p>
+<h2>Nine clean clips still got blurred</h2>
+<p>On 14 October I tried a second check on the regions the nudity detector had marked. I ran both versions on the same 42 human-reviewed development clips. The extra check cut the duration of false blurs by <strong>44.8%</strong>. I left it <strong>off in the public preview</strong>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Nudity filter</th>
+<th style="text-align:right">Original</th>
+<th style="text-align:right">Extra check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time blurred by mistake</td>
+<td style="text-align:right">31.819 s</td>
+<td style="text-align:right">17.557 s</td>
+</tr>
+<tr>
+<td>Time correctly blurred</td>
+<td style="text-align:right">9.558 s</td>
+<td style="text-align:right">9.558 s</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td style="text-align:right">23.1%</td>
+<td style="text-align:right">35.3%</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td style="text-align:right">31.9%</td>
+<td style="text-align:right">31.9%</td>
+</tr>
+<tr>
+<td>Clean clips blurred at least once</td>
+<td style="text-align:right">9/39</td>
+<td style="text-align:right">9/39</td>
+</tr>
+</tbody>
+</table></div>
+<p>Precision improved. With the extra check, 35.3% of the blurred time matched the reviewers’ labels. Recall stayed flat. The filter caught only 31.9% of the time they marked. A check that only sees regions the detector selected has no chance to find a scene it missed entirely.</p>
+<p>The reviewers marked just <strong>three nudity events across two titles</strong>. I’d seen these clips repeatedly during development. I can say how much time the extra check saved on this set. I can’t predict how it would perform on your next film. The <a href="https://github.com/razahashmi/Adaptive-Censor/blob/v0.3.0-preview.1/LIMITATIONS.md" rel="noopener noreferrer" target="_blank">preview’s evaluation notes</a> explain what remains untested.</p>
+<p>That distinction shaped the editor. I needed one interaction to shorten or remove a blur and another to mark a scene the detector missed. The road sign above illustrates the first of those edits.</p>
 <h2>A mistake becomes a review task, not training data</h2>
 <p><strong>Wrongly censored</strong> and <strong>Missed something</strong> save a report at the current playback time, with an optional short clip kept on your machine for context. Nothing is uploaded. A report is not a label: the intended path is to inspect it, mark exact intervals, keep training and evaluation titles apart, tune a candidate offline, and qualify a specific model before it is enabled. The player never quietly retrains itself from your clicks.</p>
 <h2>Try it, or help</h2>

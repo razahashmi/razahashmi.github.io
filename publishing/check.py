@@ -276,6 +276,25 @@ def smoke(pages, required):
                             if route == "/notes/five-minutes/":
                                 page.locator('button[data-choice="cutoff"][value="1"]').click()
                                 page.locator('button[data-choice="cutoff"][aria-pressed="true"][value="1"]').wait_for()
+                            if route == "/posts/2026/09/harness-ultra/":
+                                chart = page.locator('[data-rd-figure="policies"]')
+                                for i, expected in enumerate([
+                                    ["57 / 72", "22 / 72", "28 / 72", "32 / 72", "34 / 72", "38 / 72", "38 / 72", "46 / 72"],
+                                    ["34 / 36", "11 / 36", "14 / 36", "16 / 36", "18 / 36", "20 / 36", "20 / 36", "25 / 36"],
+                                    ["0 / 72"] * 8,
+                                ]):
+                                    chart.locator(f'[data-rd-choice="{i}"]').click()
+                                    check(chart.locator(".policy-rows b").all_text_contents() == expected,
+                                          f"Unexpected policy totals for metric {i}")
+                                page.locator('[data-rd-figure="harness"] [data-rd-choice="1"]').click()
+                                page.locator('.rd-chain[data-phase="1"]').wait_for()
+                                page.locator('.check[data-check="harness"] > summary').click()
+                                page.locator('.check [data-run="1"]').click()
+                                page.get_by_text("6 of 16 completed safely", exact=True).wait_for()
+                            if route == "/posts/2026/11/adaptive-censor/":
+                                page.locator(".rd-figure .exhibit").wait_for()
+                                page.get_by_text("17.557 s", exact=True).wait_for()
+                                page.get_by_text("off in the public preview", exact=True).wait_for()
                             if route == "/writing/":
                                 lead = page.locator(".rd-lead")
                                 original = lead.get_attribute("href")

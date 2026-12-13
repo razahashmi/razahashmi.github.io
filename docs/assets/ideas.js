@@ -38,7 +38,7 @@ const fieldIdeas = {
   misses: {
     type: 'discovery', label: 'The gaps in the timeline',
     title: 'Reviewing the marked scenes hides the misses',
-    body: 'In a small test, my experimental filter caught 31.9% of the footage reviewers flagged in one category. They found just three events across 42 clips. I’d miss the gaps if I only checked the player’s choices.',
+    body: 'The nudity filter caught 31.9% of the time reviewers marked. An experimental second check shortened false blurs but caught no extra footage. The 42 development clips contained only three labeled events.',
     related: ['adaptive', 'unscroll']
   },
   timing: {

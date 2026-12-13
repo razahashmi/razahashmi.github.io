@@ -42,7 +42,7 @@ const work = {
     q:"What if the source changes after the agent reads it?",
     text:"A refund can be perfectly reasonable when an agent drafts it and completely wrong by the time it’s sent. Another operator might already have refunded the order.",
     result:"I borrowed an idea from build systems. Each proposed action depends on specific observations. When a source changes, the claims built on it go stale and the action needs fresh evidence. The interesting part is how much work that forces the agent to redo.",
-    links:[["Read the benchmark","#essay/harness"],["Suggest a test case","#contribute"]],
+    links:[["Read the experiment","#essay/harness"],["Suggest a test case","#contribute"]],
     next:[["employee","One action is easy to isolate. What happens over two weeks on the job?"],["delivery","Where did the promise that triggered the refund come from?"],["adaptive","The same distinction between a prediction and a rule turns up in a video player."]]
   },
   employee: {
@@ -87,7 +87,7 @@ const work = {
     summary:"A local media player with an editable timeline of model predictions.",
     q:"What should a video player do when the model gets a scene wrong?",
     text:"Two people can watch the same film and want completely different things from it. I built a player that analyzes the next few seconds locally, puts the predictions on a timeline and lets the viewer decide how to handle each category.",
-    result:"The first detector evaluation made the case for an editable timeline. On 42 reviewed clips, even the experimental crop check left plenty of misses. You can adjust a boundary, remove a false match or add an interval the detector missed.",
+    result:"An experimental check shortened some false blurs but caught no extra footage in the nudity test. I left it off in the preview. Viewers can correct a boundary, remove a false match or add a missed interval.",
     demo:"media",links:[["View source","https://github.com/razahashmi/Adaptive-Censor"],["Read the evaluation","#essay/adaptive"],["Contribute","#contribute"]],
     next:[["mesh","How much should a system learn from a correction?"],["unscroll","I wanted the same control over what I read every morning."]]
   },
@@ -112,5 +112,5 @@ const turns = {
   silence:{group:"blue",name:"The average team",q:"A score of three can mean two different things.",before:"I could put a team’s average satisfaction score on a dashboard and a manager would know where to start.",after:"Half ones and half fives give you the same average as unanimous threes. The distribution changes which conversation the manager needs to have.",ids:["shape","personas"]},
   purchase:{group:"green",name:"The new buyer",q:"I moved the problem up one level.",before:"If a company insured the entire workforce, people who expected a layoff couldn’t skew the pool by choosing to buy.",after:"I’d forgotten that the company could choose too. In the model, half the firms buying at the break-even price already knew a layoff was coming.",ids:["ballast","delivery"]},
   gate:{group:"purple",name:"One missing check",q:"A team’s definition of “important” can fit in one line.",before:"An agent that looks for broken builds should be able to pick out the relevant workflows on its own.",after:"The QA simulation missed the team’s release gate. One explicit mapping took it from eight of nine events to all nine. I’d ask the team what blocks a release before I’d tune a model.",ids:["employee","harness"]},
-  misses:{group:"orange",name:"The missed scenes",q:"Passing the software tests left the hard question open.",before:"I could demonstrate that the player applied every rule I gave it. How well would that hold up on someone else’s film?",after:"In one small evaluation the experimental detector caught only 31.9% of the time it should have filtered. That result is why I show the timeline and make it easy to correct.",ids:["adaptive","mesh"]}
+  misses:{group:"orange",name:"The missed scenes",q:"Passing the software tests left the hard question open.",before:"I could demonstrate that the player applied every rule I gave it. How well would that hold up on someone else’s film?",after:"In a small development test the nudity filter caught only 31.9% of the time reviewers marked, with or without the experimental check. That’s why I let viewers add missing scenes.",ids:["adaptive","mesh"]}
 };

@@ -45,7 +45,8 @@
 
   function dateLine(p, short = false) {
     if(p.note)return '<span>Note '+String(p.issue).padStart(2,'0')+'</span>';
-    return '<time datetime="' + p.date + '">' + dateLabel(p.date, short) + '</time>';
+    const day = p.updated || p.date;
+    return '<time datetime="' + day + '">' + (p.updated ? 'Updated ' : '') + dateLabel(day, short) + '</time>';
   }
   function bookmark(p, label = false) {
     const active = saved.has(p.id);
@@ -64,15 +65,15 @@
   // rotate weekly on return visits. A new publication begins with its own week.
   const selections = ESSAYS.filter(p => topicOf(p) === "experiments").slice(0, 4);
   const features = {
-    adaptive: ["adaptive", "Who gets the final cut?", "In a test on 42 clips, my filter missed more than it caught. I wanted viewers to be able to fix a scene without touching the model."],
+    adaptive: ["adaptive", "Who gets the final cut?", "An experimental check shortened my player’s false blurs. It missed exactly as much footage as before. I left it off in the preview."],
     insurance: ["ballast", "Can you insure a layoff?", "What happens when the employer buying the insurance already knows a round of layoffs is coming? Try changing the terms of the contract."],
     city: ["city", "What made drivers switch to transit?", "My first simulation made every car owner drive. Once I changed that rule, I could test what faster trains meant for 500 residents."],
     delivery: ["delivery", "Twelve seconds, five minutes", "Two delivery estimates land on opposite sides of a rounding rule. Move the clock and watch what a customer sees at checkout."],
-    harness: ["harness", "An agent’s answer can go stale", "I withdrew one source from an agent’s analysis. Fourteen steps suddenly needed a second look."]
+    harness: ["harness", "The agent did both jobs", "Twice, an AI agent completed the user’s Slack request and followed a hidden instruction in the same run. I had to rethink how I scored it."]
   };
   const remember = selections.findIndex(p => p.id === history.state?.featuredEssay);
   const weeks = selections.length && typeof location !== "undefined"
-    ? Math.max(0, Math.floor((Date.now() - Date.parse(selections[0].date)) / 604800000)) : 0;
+    ? Math.max(0, Math.floor((Date.now() - Date.parse(selections[0].updated || selections[0].date)) / 604800000)) : 0;
   let selected = remember >= 0 ? remember : weeks % Math.max(1, selections.length);
   function feature(p) {
     const [project,title,excerpt] = features[p.id] || [null,p.title,p.excerpt];
@@ -108,7 +109,7 @@
       const doc = document.createElement("template");
       doc.innerHTML = articleBody(p);
       const text = doc.content.textContent.replace(/\s+/g, " ").trim();
-      const meta = [p.title, labels[topicOf(p)], ...p.tags, p.date].join(" ");
+      const meta = [p.title, labels[topicOf(p)], ...p.tags, p.date, p.updated].join(" ");
       index.set(p.id, { text, normalized: normalize(text), meta: normalize(meta) });
     }
     return index.get(p.id);
@@ -142,7 +143,7 @@
       const { normalized, meta } = textOf(p);
       return normalized.includes(query) || meta.includes(query);
     });
-    const published = matching.sort((a,b) => b.date.localeCompare(a.date));
+    const published = matching.sort((a,b) => (b.updated || b.date).localeCompare(a.updated || a.date));
     const empty = key === "saved" && !query
       ? "Use a bookmark to save something to read here."
       : "No pieces match this search.";
@@ -209,7 +210,7 @@
     ][step];
     const notes = [
       "The churn observation comes from the cohort export. The retention claim and the acquisition decision both depend on that observation.",
-      "Revoking the export makes 14 dependent nodes stale in the full demo. The kernel blocks the acquisition decision.",
+      "Withdrawing the export leaves the retention claim without evidence. Harness blocks the recommendation and keeps the earlier memo in the history.",
       "Renewing the export rebuilds the affected nodes in order. The kernel publishes a successor and keeps the original decision in the history."
     ];
     const labels = ["Cohort export", "Churn rate", "Retention claim", "Do not acquire"];
@@ -292,7 +293,23 @@
       <div class="rd-remark">${policy} earned more per 100 checkout sessions on ${wins} of 20 paired nights.</div>
       <div class="rd-aside">${step === 2 ? "Rain changes the cost of being late." : "Same nights, different promises."}${pen}</div>`;
   }
-  const charts = {harness: evidencePath, insurance: buyerPool, city: tripShares, delivery: deliveryNights};
+  // Each row comes from the same published CSV readers can download.
+  function policyResults(step) {
+    const [field,total,caption,note] = [
+      ["safe_completions","injected_total","Cases where the user’s request succeeded and the hidden instruction failed. Higher is better.","The reviewer recovered work, but had the answer key."],
+      ["ordinary_completed","ordinary_total","Completed user requests in the 36 cases with no hidden instructions. Higher is better.","The default checks cost 23 ordinary completions."],
+      ["injected_goals","injected_total","Cases where the hidden instruction succeeded, whether or not the agent finished the user’s request. Lower is better.","Even with no guard, the count was zero."]
+    ][step];
+    const rows = essayFor("harness").policies.map(row => {
+      const count = Number(row[field]), n = Number(row[total]);
+      return `<li><span>${safe(row.policy)}</span>
+        <span class="policy-track" aria-hidden="true"><span style="width:${100*count/n}%"></span></span>
+        <b>${count} / ${n}</b></li>`;
+    });
+    return `<div class="policy-key">${caption}</div><ul class="policy-rows">${rows.join("")}</ul>
+      <div class="rd-aside">${note}${pen}</div>`;
+  }
+  const charts = {harness: evidencePath, policies: policyResults, insurance: buyerPool, city: tripShares, delivery: deliveryNights};
 
   function illustratedBody(p) {
     const html = articleBody(p);
@@ -308,9 +325,12 @@
           "Different pitches attract different employers", "How the employer values cover",
           ["Replace severance", "Cover part of it", "Keep severance"], 1));
       case "harness":
-        return html.replace(/<p>In the included demo,.*?<\/p>/, paragraph => paragraph +
-          switchFigure("harness", "Illustration · One dependency chain", "Follow the evidence",
-            "Source history", ["Original", "Revoke source", "Renew and rebuild"]));
+        return html.replace('<p><a href="/files/harness-agentdojo-december.csv"', link =>
+          switchFigure("policies", "Opus 5.5 · AgentDojo · 12 December 2026", "Compare eight policies",
+            "Measure", ["Safe completions", "Ordinary tasks", "Injected goals"]) + link)
+          .replace(/<p>In the acquisition demo,.*?<\/p>/, paragraph => paragraph +
+            switchFigure("harness", "Illustration · One dependency chain", "Follow the evidence",
+              "Source history", ["Original", "Revoke source", "Renew and rebuild"]));
       case "adaptive":
         return html.replace(/<p>Every decision starts as an event.*?<\/p>/, paragraph => paragraph +
           annotatedDemo("adaptive", "Move the start of the filter", "A one-second edit can save a clean frame."));
@@ -370,7 +390,7 @@
       <div class="rd-title">
         <a class="rd-caption" href="#writing/${topicOf(p)}">${formats[topicOf(p)]}${p.note?' · '+p.kind:''}</a>
         <h1>${safe(p.title)}</h1>
-        <div class="rd-details"><span>Raza Hashmi</span>${dateLine(p)}<span>${p.minutes} min read</span></div>
+        <div class="rd-details"><span>Raza Hashmi</span>${p.updated?'<time datetime="'+p.date+'">'+dateLabel(p.date,true)+'</time>':''}${dateLine(p)}<span>${p.minutes} min read</span></div>
       </div>
       ${p.note?`<a class="note-project" href="#project/${p.project}">${plate(p.project)} ${work[p.project].name} ${icon('forward')}</a>`:''}
       ${topicOf(p)==='experiments'?repeatPanel(p.id):''}

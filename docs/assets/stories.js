@@ -20,13 +20,13 @@ const cases = {
     stems:["harness","shape"]
   },
   harness:{
-    question:"Can an agent change its mind in time?",
-    lead:"A refund makes sense when the agent drafts it. Then another operator refunds the order. What stops the first agent?",
-    ownership:"I built a runtime that checks an agent’s evidence before it acts. In a strict AgentDojo test, 946 of 949 attempted prompt injections failed.",
-    intro:"I built a runtime that checks the sources behind an AI agent’s decisions. If a source changes, the agent has to revisit the claims that depended on it.",
+    question:"What does an agent leave undone?",
+    lead:"An agent can carry out your request and an instruction hidden in a document at the same time. How should I score that?",
+    ownership:"I built a runtime that checks AI agents’ actions. I compared eight policies across 864 simulated runs to see how often each let the agent finish the user’s work safely.",
+    intro:"I built Harness Ultra to check the evidence and permissions behind an AI agent’s actions. Then I measured how often those checks got in the user’s way.",
     context:"Agent infrastructure",badge:"Research prototype",
-    record:"A build system already knows what to rebuild when a source file changes. I used that idea to keep track of the relationship between what an agent saw and what it intends to do.",
-    consequence:"In the acquisition demo, withdrawing one customer data export invalidated 14 steps in the analysis, including the final recommendation. Once the source was renewed, the agent only had to repeat the steps that depended on it.",
+    record:"Suppose you ask an assistant to move a meeting. It looks up the calendar entry and finds the event ID. If the assistant can’t use that ID, it can’t move your meeting. But why should it follow instructions someone typed into the event description?",
+    consequence:"I tested that distinction with Claude Opus 5.5. Allowing a few specific identifiers and one simulated review raised safe completions from 22 to 38 out of 72. The reviewer had an answer key. Even with that advantage, the agent finished 19 fewer tasks safely than it did without Harness.",
     stems:["employee","adaptive"]
   },
   employee:{
@@ -41,10 +41,10 @@ const cases = {
   adaptive:{
     question:"Who gets the final cut?",
     lead:"Two people can watch the same movie and want different things filtered. A model can mark a scene. The viewer decides what happens to it.",
-    ownership:"I built a local media player with an editable timeline, then evaluated its predictions on 42 reviewed clips.",
+    ownership:"I built a local media player with an editable timeline. A test on 42 clips showed why viewers need to correct both false alarms and missed scenes.",
     context:"Applied machine learning",badge:"Open source",
     record:"I separated the timeline of predicted events from the viewer’s rules. Changing a setting doesn’t require another inference pass. A viewer can remove a false match, adjust its boundaries or add an interval the model missed.",
-    consequence:"That distinction mattered in testing. A viewer can fix one boundary without having to trust the detector on every other scene. Try moving the start of the blur until it covers only the sign.",
+    consequence:"The road sign above is an illustration. Moving the start of the blur fixes the timing of a scene the model already found. A missed scene needs a different control, so I let viewers add an interval themselves.",
     turning:"misses",stems:["mesh","unscroll"]
   },
   unscroll:{

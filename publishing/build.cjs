@@ -60,6 +60,7 @@ function page(ref,title,description,content,options={}) {
   if (options.noindex) meta.push('<meta name="robots" content="noindex">');
   else indexed.set(url,title);
   if (options.article) meta.push('<meta property="article:published_time" content="'+options.article+'T00:00:00+05:00">');
+  if (options.updated) meta.push('<meta property="article:modified_time" content="'+options.updated+'T00:00:00+05:00">');
   if (['home','map'].includes(type)) {
     const stage=vm.runInContext('drawBoard(layoutFor('+(type==='map')+', ""))',context);
     content=content.replace('aria-label="Choose a project, question, discovery or connecting line"></div>',
@@ -96,7 +97,7 @@ const feedItems=[];
 for(const post of [...fieldNotes,...essays]){
   if(post.draft || !post.date) throw Error('Unpublished item in release');
   const ref=(post.note?'note/':'essay/')+post.id;
-  page(ref,post.title,post.excerpt,context.essayPage(post),{article:post.date});
+  page(ref,post.title,post.excerpt,context.essayPage(post),{article:post.date,updated:post.updated});
   const url=origin+link(ref);
   const date=new Date(post.date+'T12:00:00+05:00').toUTCString();
   feedItems.push('<item><title>'+escaped(post.title)+'</title><link>'+url+'</link><guid>'+url+'</guid><pubDate>'+date+'</pubDate><description>'+escaped(post.excerpt)+'</description></item>');

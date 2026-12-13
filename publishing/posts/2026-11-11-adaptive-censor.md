@@ -30,13 +30,25 @@ The models are local: speech recognition for words and their timing, an anatomy 
 
 ## What the evidence says
 
-There are two questions here, and they have different answers.
+The release passed 223 runtime tests (seven skipped for optional training dependencies), all 53 browser-module tests, and checks of installation, feedback, export and restart, with CI on GitHub. In a short CPU diagnostic, one Ryzen 9 9950X3D processed 26 seconds of media in 11.84 seconds, startup included. Those tests tell me how the player handles a rule. To see whether it picks the right scenes, I needed human reviewers.
 
-**Does the software do what the rules say?** Mostly, yes. The release passed 223 runtime tests (seven skipped for optional training dependencies), all 53 browser-module tests, and checks of installation, feedback, export and restart, with CI on GitHub. In a short CPU diagnostic, one Ryzen 9 9950X3D processed 26 seconds of media in 11.84 seconds, startup included. That is one machine and five short clips, not a hardware requirement.
+## Nine clean clips still got blurred
 
-**Do the detectors find the right content?** Not reliably. In the latest comparison on 42 human-reviewed clips, an experimental crop check cut wrongly filtered nudity time by 44.8% without losing any of what was caught. Even with it, only 35.3% of the filtered time was correct, and the filter caught 31.9% of what it should have, from just three labeled events across two titles. That crop check isn't enabled in this release. No new detector has qualified for automatic filtering, the scene classifier's automatic thresholds stay off, and there is no 95% accuracy claim. The [limitations page](https://github.com/razahashmi/Adaptive-Censor/blob/main/LIMITATIONS.md) has the details.
+On 14 October I tried a second check on the regions the nudity detector had marked. I ran both versions on the same 42 human-reviewed development clips. The extra check cut the duration of false blurs by **44.8%**. I left it **off in the public preview**.
 
-I would rather publish that gap than a demo that hides it. The controls are useful even when a detector is wrong, because the timeline can be checked and fixed. The detectors are the part that needs work.
+| Nudity filter | Original | Extra check |
+|---|---:|---:|
+| Time blurred by mistake | 31.819 s | 17.557 s |
+| Time correctly blurred | 9.558 s | 9.558 s |
+| Precision | 23.1% | 35.3% |
+| Recall | 31.9% | 31.9% |
+| Clean clips blurred at least once | 9/39 | 9/39 |
+
+Precision improved. With the extra check, 35.3% of the blurred time matched the reviewers’ labels. Recall stayed flat. The filter caught only 31.9% of the time they marked. A check that only sees regions the detector selected has no chance to find a scene it missed entirely.
+
+The reviewers marked just **three nudity events across two titles**. I’d seen these clips repeatedly during development. I can say how much time the extra check saved on this set. I can’t predict how it would perform on your next film. The [preview’s evaluation notes](https://github.com/razahashmi/Adaptive-Censor/blob/v0.3.0-preview.1/LIMITATIONS.md) explain what remains untested.
+
+That distinction shaped the editor. I needed one interaction to shorten or remove a blur and another to mark a scene the detector missed. The road sign above illustrates the first of those edits.
 
 ## A mistake becomes a review task, not training data
 

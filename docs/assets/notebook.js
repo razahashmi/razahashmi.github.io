@@ -48,7 +48,7 @@ const noteFor=id=>fieldNotes.find(n=>n.id===id);
 const caseHeadlines={
   shape:'Averages can hide a divided team',
   archeode:'Every product decision leaves a trail',
-  harness:'An agent’s answer can go stale',
+  harness:'The cost of saying no',
   employee:'A failed release check went unnoticed for 18 hours',
   adaptive:'The viewer gets the final cut',
   unscroll:'A daily feed with a last item',

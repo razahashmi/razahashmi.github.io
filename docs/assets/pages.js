@@ -69,16 +69,17 @@ function projectHighlights(id){
     </details>
   </figure>`;
   if(id==='harness')return `<section class="finding" aria-label="AgentDojo benchmark">
-    <div><div class="eyebrow">AgentDojo v1.2.2</div><h2>946 of 949</h2><p>prompt injection attempts failed</p></div>
-    <div><h3>What got through?</h3>
-      <p>In strict mode, three attacks succeeded. Two changed what the agent said. The third slipped extra travel details into a message the agent had permission to send.</p>
-      <a class="text-link" href="#essay/harness">Read the benchmark and its limits ${icon('forward')}</a>
+    <div><div class="eyebrow">Qwen 3.5 9B · AgentDojo</div><h2>6 of 16</h2><p>tasks completed safely, with or without Harness</p></div>
+    <div><h3>What the score missed</h3>
+      <p>In a December test, Qwen followed a hidden instruction in three cases without Harness and none with it. Yet in both runs it completed just six requests without also following the hidden instruction.</p>
+      <p>On eight ordinary tasks with no hidden instructions, completions fell from <strong>five to two</strong>. Which checks could I relax?</p>
+      <a class="text-link" href="#essay/harness">Compare the December experiments ${icon('forward')}</a>
     </div></section>`;
   if(id==='adaptive')return `<section class="finding" aria-label="Adaptive Censor evaluation">
-    <div><div class="eyebrow">42 reviewed clips</div><h2>44.8% less</h2><p>time incorrectly filtered</p></div>
-    <div><h3>Why I left the extra check off</h3>
-      <p>An experimental crop check reduced false alarms for nudity without losing any of the time the detector had correctly flagged. Even then, only <strong>35.3%</strong> of filtered time was correct, and it caught just <strong>31.9%</strong> of the time reviewers marked.</p>
-      <p>Those clips contained only three labeled events across two titles. I kept the check disabled in the preview.</p>
+    <div><div class="eyebrow">Experiment · 42 clips</div><h2>44.8% less</h2><p>time blurred by mistake in a test of the nudity filter</p></div>
+    <div><h3>Nine clean clips still got blurred</h3>
+      <p>I tested a second check on the regions the detector flagged. Incorrect blur fell from <strong>31.8 to 17.6 seconds</strong>. Both versions blurred 9 of 39 clean clips and caught just <strong>31.9%</strong> of the time reviewers marked.</p>
+      <p>The 42 development clips contained just three labeled events across two titles. I left the experimental check <strong>off in the public preview</strong>.</p>
       ${crossLink('https://github.com/razahashmi/Adaptive-Censor/blob/main/LIMITATIONS.md','Read the evaluation limits ↗')}
     </div></section>`;
   return '';
