@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" data-ink="wine">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Infinite City: an endless, deterministic city where you can follow any resident and ask why · Raza Hashmi</title>
+  <meta name="description" content="A city simulator you can walk into: it generates itself as you move, keeps every resident's identity when you look away, and can explain every decision anyone in it makes.">
+  <meta name="author" content="Raza Hashmi">
+  <link rel="canonical" href="https://razahashmi.github.io/posts/2026/09/infinite-city/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Infinite City: an endless, deterministic city where you can follow any resident and ask why · Raza Hashmi">
+  <meta property="og:description" content="A city simulator you can walk into: it generates itself as you move, keeps every resident's identity when you look away, and can explain every decision anyone in it makes.">
+  <meta property="og:url" content="https://razahashmi.github.io/posts/2026/09/infinite-city/">
+  <meta property="og:site_name" content="Raza Hashmi">
+  <meta property="og:image" content="https://razahashmi.github.io/images/infinite-city-sandbox.png">
+  <meta name="twitter:card" content="summary">
+  <meta property="article:published_time" content="2026-10-05T00:00:00+05:00">
+  <link rel="alternate" type="application/rss+xml" title="Raza Hashmi · Writing" href="/feed.xml">
+  <link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/assets/rh.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/base.css?v=5e0cd9406d">
+  <link rel="stylesheet" href="/assets/map.css?v=d1a1d18920">
+  <link rel="stylesheet" href="/assets/demos.css?v=cbc190039b">
+  <link rel="stylesheet" href="/assets/reader.css?v=448004dc41">
+  <link rel="stylesheet" href="/assets/paper.css?v=6d5f4c9055">
+  <link rel="stylesheet" href="/assets/home.css?v=9ff8099428">
+  <link rel="stylesheet" href="/assets/edition.css?v=c7b60570bd">
+  <link rel="stylesheet" href="/assets/research.css?v=fdb54e170e">
+  <style>
+    :root { --art:url(#pine-ink) }
+    :root[data-ink="cobalt"] { --art:brightness(1) }
+    :root[data-ink="wine"] { --art:url(#wine-ink) }
+  </style>
+  <noscript><style>
+    .tools,.map-space,.rd-search,.rd-bar,.rd-bookmark,.rd-topics a[href="/writing/saved/"]{display:none!important}
+    .topbar{height:auto;flex-wrap:wrap;gap:1rem;padding-block:1rem}
+    #navigation{display:flex!important;position:static;flex-wrap:wrap;visibility:visible;opacity:1;gap:1rem}
+    .preview{display:block}
+  </style></noscript>
+  <script>
+    try {
+      const page=document.documentElement, ink=localStorage.getItem('rh-ink-v6');
+      if(localStorage.getItem('rh-theme')==='dark')page.dataset.theme='dark';
+      if(['pine','wine','cobalt'].includes(ink))page.dataset.ink=ink;
+    } catch {}
+  </script>
+  <script defer src="/assets/essays.js?v=0c91641c0f"></script>
+  <script defer src="/assets/work.js?v=6d96083909"></script>
+  <script defer src="/assets/common.js?v=416610edfd"></script>
+  <script defer src="/assets/stories.js?v=5c9b827873"></script>
+  <script defer src="/assets/ideas.js?v=987ced7bf9"></script>
+  <script defer src="/assets/map.js?v=da8c626d69"></script>
+  <script defer src="/assets/demos.js?v=89631b9cad"></script>
+  <script defer src="/assets/notebook.js?v=991552bd57"></script>
+  <script defer src="/assets/replications.js?v=af9113517e"></script>
+  <script defer src="/assets/research.js?v=ee65d2eae0"></script>
+  <script defer src="/assets/reader.js?v=289c48a03b"></script>
+  <script defer src="/assets/pages.js?v=67520ec443"></script>
+  <script defer src="/assets/home.js?v=268673385c"></script>
+  <script defer src="/assets/start.js?v=ffe1dd46d1"></script>
+</head>
+<body data-page="essay" data-key="city">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Preserve the neutral paper and graphite in the original blue prints. -->
+      <filter id="pine-ink" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".99 0 .01 0 0   .49 .10 .41 0 0   .57 .04 .39 0 0   0 0 0 1 0"/>
+      </filter>
+      <filter id="wine-ink" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".38 .02 .6 0 0   .88 .08 .04 0 0   .69 .05 .26 0 0   0 0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap topbar">
+    <a href="/" class="logotype" aria-label="Raza Hashmi home"><img alt="" width="52" height="46" src="/assets/rh.svg"> Raza Hashmi</a>
+    <nav aria-label="Main navigation" id="navigation">
+      <a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a>
+      <a href="/map/">Map</a><a class="phone" href="mailto:razahashmi93@gmail.com">Contact</a>
+    </nav>
+    <div class="tools">
+      <a class="bare github" href="https://github.com/razahashmi" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" data-icon="github"></a>
+      <details id="palette">
+        <summary class="bare" aria-label="Choose colors" title="Choose colors"><span aria-hidden="true"></span></summary>
+        <div class="inks" role="group" aria-label="Color palette">
+          <button data-ink="pine" type="button"><i></i>Pine &amp; clay</button>
+          <button data-ink="cobalt" type="button"><i></i>Cobalt</button>
+          <button data-ink="wine" type="button"><i></i>Burgundy</button>
+        </div>
+      </details>
+      <button class="bare" id="theme" aria-label="Switch theme"></button>
+      <a class="cv" href="/files/RESUME_Raza_Hashmi.pdf" download="Raza-Hashmi-CV.pdf" title="Download CV through August 2025 (PDF)"><span data-icon="download"></span>CV</a>
+      <button class="bare phone" id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu" data-icon="menu"></button>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <noscript><p>Enable JavaScript to explore the map and run experiments. You can still <a class="text-link" href="/work/">browse projects</a> and <a class="text-link" href="/writing/">read the archive</a>.</p></noscript>
+    <article class="rd-article" style="--rd-size:1.3125rem">
+      <div class="rd-bar">
+        <a href="/writing/">All writing</a>
+        <button type="button" class="rd-bookmark rd-labeled"
+      data-rd-save="city" title="Save for later" aria-label="Save for later, Infinite City: an endless, deterministic city where you can follow any resident and ask why" data-title="Infinite City: an endless, deterministic city where you can follow any resident and ask why"
+      aria-pressed="false"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg><span>Save</span></button>
+        <div class="rd-resize" role="group" aria-label="Text size">
+          <button type="button" data-rd-size="-1" aria-label="Decrease text size"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+          <span aria-hidden="true">Aa</span>
+          <button type="button" data-rd-size="1" aria-label="Increase text size"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
+        </div>
+      </div>
+      <div class="rd-title">
+        <a class="rd-caption" href="/writing/experiments/">Experiment</a>
+        <h1>Infinite City: an endless, deterministic city where you can follow any resident and ask why</h1>
+        <div class="rd-details"><span>Raza Hashmi</span><time datetime="2026-10-05">5 October 2026</time><span>7 min read</span></div>
+      </div>
+
+      <details class="check" data-check="city">
+    <summary><span>Repeat a result</span> Minutes saved per resident</summary>
+    <p>The city study follows the same 500 simulated residents for one week per policy. Subtract the reported weekly means to check the time saved.</p>
+    <div class="check-options" role="group" aria-label="Policy"><span>Policy</span>
+      <button type="button" aria-pressed="true" data-run="0">Transit upgrade</button><button type="button" aria-pressed="false" data-run="1">Remote work</button><button type="button" aria-pressed="false" data-run="2">Baseline</button>
+    </div><div data-output><div class="check-result" aria-live="polite"><strong>35.0 minutes saved</strong>192.8 − 157.8 minutes per resident per week.</div>
+    <details class="check-code"><summary>See the Python calculation</summary><pre><code>baseline = 192.8
+policy = 157.8
+print(round(baseline - policy, 1))</code></pre></details></div>
+  </details>
+      <div class="rd-body"><p>A city simulator you can walk into: it generates itself as you move, keeps every resident's identity when you look away, and can explain every decision anyone in it makes. Plus the two bugs that made its first version quietly lie.</p>
+<h2>Overview</h2>
+<ul>
+<li><strong>Two faces, one engine.</strong> A streaming 3D/2D sandbox where you follow any resident through an endless city and see why they do what they do, and a batch engine that runs the same population through paired policy scenarios.</li>
+<li><strong>An endless city on a laptop.</strong> Only the 3×3 tiles around the camera simulate individual people. The next ring runs household and district aggregates every six simulated hours, the outer ring once a day, and residents keep their identity and history as districts load and unload.</li>
+<li><strong>Calibrated to real travel surveys + local LLM minds.</strong> Behavioral parameters are fit against <strong>12,186 individuals and 22,444 real trips from the 2022 US National Household Travel Survey (NHTS)</strong> (cutting calibration loss from <code>1.83 → 0.19</code>), with optional local Ollama (<code>qwen3.5:9b</code>) resident cognition checked deterministically against world rules (money, opening hours, capacity, travel time).</li>
+<li><strong>Policy moves behavior.</strong> On the default week, a transit upgrade moves car share from 23.5% to 17.8% and transit from 57.4% to 67.0%.</li>
+<li><strong>Two bugs worth confessing.</strong> In the first version a transit upgrade couldn't move a single car owner, and changing the simulation's tick length changed its answers. Both are fixed and tested.</li>
+</ul>
+<hr/>
+<h2>From online discourse to daily mobility</h2>
+<p>Last year I <a data-essay="personas" href="/posts/2025/03/Sim-Personalities/">built a sandbox of AI personas</a> reacting to real tweets, which started from watching which of two identical paths people chose to walk to class. That sandbox captured what people say. I wanted the other half: what people <em>do</em> with a day. Where they go, how they get there, and what a change to the city does to all of it.</p>
+<p>Two things shaped the design. First, <a href="https://github.com/xandergos/terrain-diffusion" rel="noopener noreferrer" target="_blank">Terrain Diffusion</a> (Goslin, <a href="https://arxiv.org/abs/2512.08309" rel="noopener noreferrer" target="_blank">2025</a>), which generates endless terrain hierarchically, coarse to fine, so any coordinate can be produced on demand. I borrowed the idea, not the model: coarse fields define districts, districts define households, households define people. Second, a rule I've come to rely on in every simulation I build: every run must be reproducible from its seed, and every number must come from something you can inspect.</p>
+<p><img alt="Infinite City: following one resident, with the district and the resident's reasons in the inspector" decoding="async" loading="lazy" src="/images/infinite-city-sandbox.png"/></p>
+<h2>How the endless city works</h2>
+<p>The world is tiles at integer coordinates, generated lazily and deterministically from multi-scale continuous fields, so the same coordinate always produces the same district. Each district has homes, workplaces, schools, shops, cafes, parks and clinics, with opening hours, prices, capacity and live occupancy.</p>
+<p>Simulating every person in an endless city is impossible, so the city has levels of detail, the way open-world games do:</p>
+<ul>
+<li><strong>Hot:</strong> the 3×3 tiles around the focus run every resident individually through an event queue that jumps straight to the next meaningful moment.</li>
+<li><strong>Warm:</strong> the next ring runs household and district aggregates every six simulated hours.</li>
+<li><strong>Cold:</strong> the outer ring updates once a simulated day.</li>
+</ul>
+<p>Move the focus and districts get promoted and demoted. A stable identity registry means that when you come back to a street, the person you followed is still who they were, with their history, friendships, wages and cash. You can snapshot the whole world, restore it, and branch alternate histories from any point.</p>
+<p>Zoomed out, you see a quiet city summary. Zoom in and you get named residents, their current activity, the reason for it, their route and transport mode, their needs, budget and recent history. The point is that nothing happens without a reason you can read.</p>
+<h2>How residents decide</h2>
+<p>Residents differ in age, occupation, income, what they own (car, bicycle), how flexible their schedule is, and how sociable they are. Weekday and weekend schedules create simultaneous travel demand, and activities change energy, stress, spending and satisfaction.</p>
+<p><strong>Getting around.</strong> Each trip picks among the modes a resident can use: a car if they own one, a bicycle if they own one and the trip is under 12 km, walking under 5 km, transit always. The choice is a multinomial logit on generalized cost: minutes in motion, waiting weighted 1.5 times, walking and cycling weighted 1.3 times, plus fares, running costs and parking converted to minutes at the resident's own value of time.</p>
+<p><strong>Congestion that people remember.</strong> Cars load roads and riders load transit lines; each meets the departures of the trailing hour against the route's hourly capacity. Residents use the congestion they saw on that route at that time on previous days, so a jammed morning line shifts tomorrow's choices.</p>
+<h2>Result: policy changes behavior</h2>
+<p>The batch engine runs baseline, transit-upgrade and remote-work scenarios on the same generated population and random stream, so differences come from the policy alone. On the default 500-resident week:</p>
+<figure id="figure-1" class="rd-figure" data-rd-figure="city">
+      <div class="rd-credit">Simulation · 500 residents · One week</div>
+      <figcaption>Travel time under three policies</figcaption>
+      <div class="rd-switches" role="group" aria-label="City policy"><button type="button" data-rd-choice="0" aria-pressed="true">Baseline</button><button type="button" data-rd-choice="1" aria-pressed="false">Transit upgrade</button><button type="button" data-rd-choice="2" aria-pressed="false">Remote work</button></div>
+      <div data-rd-plot><div class="rd-modes"><div class="rd-mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 2-6q5-2 10 0l2 6m-15 4v-5q8-2 16 0v5Zm2 0v2m12-2v2M6 16h2m8 0h2"/></svg><span>Car</span>
+      <div aria-hidden="true" class="rd-track">
+        <svg viewBox="0 0 320 12" preserveAspectRatio="none" style="width:23.5%">
+          <path d="M1 2Q120 0 319 2L315 9Q130 8 4 11Z" fill="currentColor"/>
+          <path d="M2 5Q145 7 319 5" opacity=".25" stroke="var(--paper)" stroke-width="1.5"/>
+        </svg><i style="left:23.5%"></i>
+      </div><b>23.5%</b></div><div class="rd-mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14m-7-8v8m-4 7-3 4m11-4 3 4M8 14h.5m7 0h.5"/></svg><span>Transit</span>
+      <div aria-hidden="true" class="rd-track">
+        <svg viewBox="0 0 320 12" preserveAspectRatio="none" style="width:57.4%">
+          <path d="M1 2Q120 0 319 2L315 9Q130 8 4 11Z" fill="currentColor"/>
+          <path d="M2 5Q145 7 319 5" opacity=".25" stroke="var(--paper)" stroke-width="1.5"/>
+        </svg><i style="left:57.4%"></i>
+      </div><b>57.4%</b></div><div class="rd-mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 5-7 4 7H5m9 0 3-7H9m-1-3h4M19 16l-3-12h-3"/></svg><span>Walk + bike</span>
+      <div aria-hidden="true" class="rd-track">
+        <svg viewBox="0 0 320 12" preserveAspectRatio="none" style="width:19.1%">
+          <path d="M1 2Q120 0 319 2L315 9Q130 8 4 11Z" fill="currentColor"/>
+          <path d="M2 5Q145 7 319 5" opacity=".25" stroke="var(--paper)" stroke-width="1.5"/>
+        </svg><i style="left:19.1%"></i>
+      </div><b>19.1%</b></div>
+      <div class="rd-remark">Weekly travel averages <strong>192.8 minutes</strong> per resident. The ticks mark baseline trip shares.</div>
+      <div class="rd-aside">What would an upgrade change?<svg aria-hidden="true" class="rd-scribble" viewBox="0 0 93 12" fill="none"><path d="M2 9Q38 2 91 5M9 10Q36 5 69 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    </div></div>
+    </figure><details class="rd-source"><summary>View the full table</summary><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align:right">Car share</th>
+<th style="text-align:right">Transit share</th>
+<th style="text-align:right">Walk + bike</th>
+<th style="text-align:right">Travel per resident</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td style="text-align:right">23.5%</td>
+<td style="text-align:right">57.4%</td>
+<td style="text-align:right">19.1%</td>
+<td style="text-align:right">192.8 min</td>
+</tr>
+<tr>
+<td>Transit upgrade</td>
+<td style="text-align:right">17.8%</td>
+<td style="text-align:right">67.0%</td>
+<td style="text-align:right">15.2%</td>
+<td style="text-align:right">157.8 min</td>
+</tr>
+<tr>
+<td>Remote work</td>
+<td style="text-align:right">22.0%</td>
+<td style="text-align:right">58.0%</td>
+<td style="text-align:right">20.0%</td>
+<td style="text-align:right">181.9 min</td>
+</tr>
+</tbody>
+</table></div></details>
+<h3>Empirical calibration (<code>calibration/nhts2022.py</code> &amp; <code>calibration/fit.py</code>)</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Sample</th>
+<th style="text-align:right">Objective before → after</th>
+<th>Held-out checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2022 US NHTS</strong></td>
+<td>12,186 individuals · 22,444 trips</td>
+<td style="text-align:right"><strong>1.83 → 0.19</strong></td>
+<td>Tour-type shares, mode split, and departure-hour profiles</td>
+</tr>
+</tbody>
+</table></div>
+<h2>The two bugs that made the first version lie</h2>
+<p>I want to be upfront about these, because both are the kind of bug that produces plausible numbers.</p>
+<p><strong>Car owners always drove.</strong> Mode was effectively a fixed rule, so a transit upgrade could only speed up people who were already on transit. The upgrade scenario produced mode shares identical to the baseline, and nothing in the output looked broken. The fix was the cost-based mode choice above, and a test now requires the upgrade to move car owners onto transit.</p>
+<p><strong>The answers depended on the tick length.</strong> Per-tick effects weren't scaled by how long a tick was, and trips occupied whole ticks. The same world gave a mean stress of 0.165 at 60-minute ticks and 0.261 at 15-minute ticks, and the travel clock said 660 minutes a week when the trips themselves summed to 158. Now effects are hourly rates applied to the minutes actually spent, trips end mid-tick, residents leave at their scheduled minute, and runs at 10-, 15-, 30- and 60-minute ticks produce identical trips and agree within about 1% on stress, satisfaction and travel time. That's also a test.</p>
+<p>The lesson I keep relearning: a simulator should have tests for its <em>invariants</em> (results shouldn't depend on an arbitrary step size; a policy that changes costs should change choices), not just for its outputs.</p>
+<h2>Comparison with transport &amp; LLM-agent simulators</h2>
+<ul>
+<li><strong>Validated transport models</strong> such as MATSim, ActivitySim and SUMO are far more serious tools for real planning, calibrated against surveys and counts. Infinite City isn't trying to replace them.</li>
+<li><strong>LLM-driven city simulators</strong> arrived in bulk in the last two years: <a href="https://arxiv.org/abs/2506.21805" rel="noopener noreferrer" target="_blank">CitySim</a>, <a href="https://arxiv.org/abs/2607.12086" rel="noopener noreferrer" target="_blank">CityBehavEx</a> and <a href="https://arxiv.org/abs/2606.27650" rel="noopener noreferrer" target="_blank">GenWorld</a>, among others, following Generative Agents (Park et al., 2023). They buy rich behavior with model calls, which makes them costly per resident and hard to reproduce exactly.</li>
+<li><strong>Level-of-detail simulation</strong> is standard practice in open-world games.</li>
+</ul>
+<p>What Infinite City offers is the combination: deterministic and dependency-free, an endless world whose residents keep their identity, and cheap scale because detail follows your attention. It is a behavioral baseline, not a forecasting tool.</p>
+<h2>Scope &amp; next step</h2>
+<p>Although activity and mode parameters are fit to the 2022 US NHTS (<code>calibration/nhts2022.py</code>) and active-tile residents can run local Ollama (<code>qwen3.5:9b</code>) plans checked against world constraints (<code>urban_sim/minds.py</code>), the batch policy comparison still runs on procedural district geometry rather than an imported municipal road/GTFS network. The natural next step is pairing the calibrated behavioral core with a real road network (such as Dubai's January 2025 variable Salik toll corridors).</p>
+<h2>Running the simulator</h2>
+<p>Python 3.11+, zero third-party runtime dependencies for the core (<code>27,803</code> LOC). <code>python -m urban_sim --sandbox --seed 42</code> opens the interactive browser world; <code>python -m urban_sim --compare</code> runs the paired policy scenarios; <code>python -m calibration.fit</code> reproduces the 2022 NHTS fit; 42 <code>unittest</code> checks cover population/capacity invariants, seeded determinism, tick-length independence, NHTS calibration, and streaming LOD snapshots.</p></div>
+      <nav class="rd-more" aria-label="Continue exploring">
+      <a href="/posts/2025/03/Sim-Personalities/"><span class="rd-caption">Continue reading</span>
+        <h2>Building a Sandbox for Human Behavior</h2><div class="rd-details"><time datetime="2025-03-21">21 Mar 2025</time><span>2 min read</span></div></a>
+      <a href="/project/city/"><span class="rd-caption">Next question</span>
+        <h2>If you leave a street and come back, who should still be there?</h2><div class="rd-details">Infinite City</div></a>
+      </nav>
+      <span class="rd-sr" role="status" data-rd-note></span>
+    </article>
+  </main>
+  <footer class="wrap foot">
+    <a class="logotype" href="/"><img src="/assets/rh.svg" width="32" height="32" alt="">Raza Hashmi</a>
+    <a href="mailto:razahashmi93@gmail.com">Email</a><a href="https://github.com/razahashmi" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/raza-hashmi-4b89a675/" target="_blank" rel="noopener">LinkedIn</a><a href="/feed.xml" target="_blank" rel="noopener">RSS</a>
+  </footer>
+</body>
+</html>

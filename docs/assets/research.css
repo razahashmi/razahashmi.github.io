@@ -1,0 +1,87 @@
+.rs-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .65rem 1.5rem;
+  padding-bottom: 1.55rem;
+  border-bottom: 1px solid var(--rule);
+}
+.rs-study {
+  padding: 2.3rem 0 3rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 3rem;
+}
+.rs-study h2 {
+  font-size: clamp(2rem, 3.55vw, 3rem);
+  text-wrap: balance;
+}
+.rs-credit {margin-top: .5rem; color: var(--muted)}
+.rs-figure {
+  display: grid;
+  grid-template-columns: 1.62fr minmax(20rem, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3.4vw, 3.6rem);
+  margin: 2rem 0 2.6rem;
+}
+.rs-print {
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--soft) 50%, var(--paper));
+}
+.rs-print svg {display: block; width: 100%; height: auto}
+.rs-figure[data-view="object"] .rs-context,
+.rs-figure[data-view="context"] .rs-object {display: none}
+.rs-figure h3 {
+  font-size: clamp(1.8rem, 2.75vw, 2.35rem);
+  margin: .85rem 0 1rem;
+  text-wrap: balance;
+}
+.rs-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .42rem;
+}
+.rs-options button {
+  flex: 1 1 auto;
+  font-size: .875rem;
+  font-weight: 500;
+  min-height: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 32%, var(--paper));
+  border-radius: .4rem;
+  padding: .48rem .58rem;
+}
+.rs-options button:hover {border-color: var(--accent)}
+.rs-options [aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+.rs-note {
+  margin-top: 1rem;
+  line-height: 1.5;
+  min-height: 6em;
+  font-size: .975rem;
+}
+.rs-evidence {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 1.5rem 6%;
+}
+.rs-evidence h3 {margin-bottom: .75rem}
+.rs-evidence p {font: 400 1.28rem/1.48 var(--serif)}
+.rs-evidence p + p {margin-top: .7rem}
+.rs-evidence strong {font-weight: 400; font-style: italic; color: var(--accent)}
+@media (max-width: 830px) {
+  .rs-figure, .rs-evidence {grid-template-columns: minmax(0, 1fr)}
+  .rs-options {max-width: 25rem}
+  .rs-note {min-height: 4.5em}
+  .rs-figure {margin: 1.4rem 0 1.8rem; gap: 1.2rem}
+  .rs-study {padding: 1.7rem 0 2rem; margin-bottom: 2rem}
+  .rs-evidence p {font-size: 1.2rem}
+}
+@media (max-width: 420px) {
+  .rs-options {gap: .32rem}
+  .rs-options button {font-size: .82rem; padding-inline: .4rem}
+  .rs-note {min-height: 6em}
+}

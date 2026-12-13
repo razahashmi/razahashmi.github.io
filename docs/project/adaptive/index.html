@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-ink="wine">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Adaptive Censor · Raza Hashmi</title>
+  <meta name="description" content="I built a local media player with an editable timeline, then evaluated its predictions on 42 reviewed clips.">
+  <meta name="author" content="Raza Hashmi">
+  <link rel="canonical" href="https://razahashmi.github.io/project/adaptive/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Adaptive Censor · Raza Hashmi">
+  <meta property="og:description" content="I built a local media player with an editable timeline, then evaluated its predictions on 42 reviewed clips.">
+  <meta property="og:url" content="https://razahashmi.github.io/project/adaptive/">
+  <meta property="og:site_name" content="Raza Hashmi">
+  <meta property="og:image" content="https://razahashmi.github.io/images/profile.jpeg">
+  <meta name="twitter:card" content="summary">
+  <link rel="alternate" type="application/rss+xml" title="Raza Hashmi · Writing" href="/feed.xml">
+  <link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/assets/rh.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/base.css?v=5e0cd9406d">
+  <link rel="stylesheet" href="/assets/map.css?v=d1a1d18920">
+  <link rel="stylesheet" href="/assets/demos.css?v=cbc190039b">
+  <link rel="stylesheet" href="/assets/reader.css?v=448004dc41">
+  <link rel="stylesheet" href="/assets/paper.css?v=6d5f4c9055">
+  <link rel="stylesheet" href="/assets/home.css?v=9ff8099428">
+  <link rel="stylesheet" href="/assets/edition.css?v=c7b60570bd">
+  <link rel="stylesheet" href="/assets/research.css?v=fdb54e170e">
+  <style>
+    :root { --art:url(#pine-ink) }
+    :root[data-ink="cobalt"] { --art:brightness(1) }
+    :root[data-ink="wine"] { --art:url(#wine-ink) }
+  </style>
+  <noscript><style>
+    .tools,.map-space,.rd-search,.rd-bar,.rd-bookmark,.rd-topics a[href="/writing/saved/"]{display:none!important}
+    .topbar{height:auto;flex-wrap:wrap;gap:1rem;padding-block:1rem}
+    #navigation{display:flex!important;position:static;flex-wrap:wrap;visibility:visible;opacity:1;gap:1rem}
+    .preview{display:block}
+  </style></noscript>
+  <script>
+    try {
+      const page=document.documentElement, ink=localStorage.getItem('rh-ink-v6');
+      if(localStorage.getItem('rh-theme')==='dark')page.dataset.theme='dark';
+      if(['pine','wine','cobalt'].includes(ink))page.dataset.ink=ink;
+    } catch {}
+  </script>
+  <script defer src="/assets/essays.js?v=0c91641c0f"></script>
+  <script defer src="/assets/work.js?v=6d96083909"></script>
+  <script defer src="/assets/common.js?v=416610edfd"></script>
+  <script defer src="/assets/stories.js?v=5c9b827873"></script>
+  <script defer src="/assets/ideas.js?v=987ced7bf9"></script>
+  <script defer src="/assets/map.js?v=da8c626d69"></script>
+  <script defer src="/assets/demos.js?v=89631b9cad"></script>
+  <script defer src="/assets/notebook.js?v=991552bd57"></script>
+  <script defer src="/assets/replications.js?v=af9113517e"></script>
+  <script defer src="/assets/research.js?v=ee65d2eae0"></script>
+  <script defer src="/assets/reader.js?v=289c48a03b"></script>
+  <script defer src="/assets/pages.js?v=67520ec443"></script>
+  <script defer src="/assets/home.js?v=268673385c"></script>
+  <script defer src="/assets/start.js?v=ffe1dd46d1"></script>
+</head>
+<body data-page="project" data-key="adaptive">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Preserve the neutral paper and graphite in the original blue prints. -->
+      <filter id="pine-ink" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".99 0 .01 0 0   .49 .10 .41 0 0   .57 .04 .39 0 0   0 0 0 1 0"/>
+      </filter>
+      <filter id="wine-ink" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".38 .02 .6 0 0   .88 .08 .04 0 0   .69 .05 .26 0 0   0 0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap topbar">
+    <a href="/" class="logotype" aria-label="Raza Hashmi home"><img alt="" width="52" height="46" src="/assets/rh.svg"> Raza Hashmi</a>
+    <nav aria-label="Main navigation" id="navigation">
+      <a href="/work/" aria-current="page">Work</a><a href="/writing/">Writing</a><a href="/research/">Research</a><a href="/about/">About</a>
+      <a href="/map/">Map</a><a class="phone" href="mailto:razahashmi93@gmail.com">Contact</a>
+    </nav>
+    <div class="tools">
+      <a class="bare github" href="https://github.com/razahashmi" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" data-icon="github"></a>
+      <details id="palette">
+        <summary class="bare" aria-label="Choose colors" title="Choose colors"><span aria-hidden="true"></span></summary>
+        <div class="inks" role="group" aria-label="Color palette">
+          <button data-ink="pine" type="button"><i></i>Pine &amp; clay</button>
+          <button data-ink="cobalt" type="button"><i></i>Cobalt</button>
+          <button data-ink="wine" type="button"><i></i>Burgundy</button>
+        </div>
+      </details>
+      <button class="bare" id="theme" aria-label="Switch theme"></button>
+      <a class="cv" href="/files/RESUME_Raza_Hashmi.pdf" download="Raza-Hashmi-CV.pdf" title="Download CV through August 2025 (PDF)"><span data-icon="download"></span>CV</a>
+      <button class="bare phone" id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu" data-icon="menu"></button>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <noscript><p>Enable JavaScript to explore the map and run experiments. You can still <a class="text-link" href="/work/">browse projects</a> and <a class="text-link" href="/writing/">read the archive</a>.</p></noscript>
+    <article class="case-page narrow-page">
+   <nav class="crumbs"><a href="/work/"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg> All work</a>
+    <a href="/map/#map/adaptive"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="7" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="12" cy="19" r="3"/><path d="m8 7 8-2M6.5 10l4 6m3 0 4-8"/></svg> Show on map</a></nav>
+   <header class="case-head"><div><span class="eyebrow">Adaptive Censor · Open source</span><h1>The viewer gets the <em>final cut</em></h1>
+    <p>I built a local media player with an editable timeline, then evaluated its predictions on 42 reviewed clips.</p><div class="actions"><a class="btn solid" href="https://github.com/razahashmi/Adaptive-Censor" target="_blank" rel="noopener noreferrer">View source</a><a class="btn" href="/posts/2026/11/adaptive-censor/">Read the evaluation</a></div></div><span aria-hidden="true" class="plate plate-adaptive" style="--gx:0%;--gy:50%"></span></header>
+    <div class="case-story"><aside><h2>Adaptive Censor</h2><p>Applied machine learning</p>
+      <a class="text-link" href="mailto:razahashmi93@gmail.com?subject=Adaptive%20Censor">Discuss this project</a>
+    </aside><div class="case-body">
+    <p>I separated the timeline of predicted events from the viewer’s rules. Changing a setting doesn’t require another inference pass. A viewer can remove a false match, adjust its boundaries or add an interval the model missed.</p>
+    <div class="exhibit" data-exhibit="adaptive" role="group" aria-label="Illustration · 1 frame per second">
+      <div class="ex-caption">Illustration · 1 frame per second</div>
+      <div class="ex-row"><span>Roadside sign</span><div class="ex-choices" role="group" aria-label="Picture treatment"><button type="button" data-choice="effect" value="0" aria-pressed="false">Show</button><button type="button" data-choice="effect" value="1" aria-pressed="true">Blur</button><button type="button" data-choice="effect" value="2" aria-pressed="false">Hide</button></div></div>
+      <div class="ex-film" aria-hidden="true">
+    <svg viewBox="0 0 48 32" aria-hidden="true">
+      <g><circle cx="9" cy="8" r="3"/>
+      <path d="M0 21 13 10 29 24M21 17 34 12 48 22M0 26h48M4 29h9m24 0h9"/>
+
+      </g>
+    </svg>
+    <svg viewBox="0 0 48 32" aria-hidden="true">
+      <g><circle cx="13" cy="8" r="3"/>
+      <path d="M0 21 13 10 29 24M21 17 34 12 48 22M0 26h48M4 29h9m24 0h9"/>
+
+      </g>
+    </svg>
+    <svg viewBox="0 0 48 32" aria-hidden="true">
+      <g><circle cx="17" cy="8" r="3"/>
+      <path d="M0 21 13 10 29 24M21 17 34 12 48 22M0 26h48M4 29h9m24 0h9"/>
+
+      </g>
+    </svg>
+    <svg viewBox="0 0 48 32" aria-hidden="true">
+      <g><circle cx="21" cy="8" r="3"/>
+      <path d="M0 21 13 10 29 24M21 17 34 12 48 22M0 26h48M4 29h9m24 0h9"/>
+      <path d="M24 28V16"/><rect x="13" y="7" width="22" height="13"/><path d="M16 16l4-5 4 5 4-5 4 5"/>
+      </g>
+    </svg>
+    <svg viewBox="0 0 48 32" aria-hidden="true">
+      <g><circle cx="25" cy="8" r="3"/>
+      <path d="M0 21 13 10 29 24M21 17 34 12 48 22M0 26h48M4 29h9m24 0h9"/>
+      <path d="M24 28V16"/><rect x="13" y="7" width="22" height="13"/><path d="M16 16l4-5 4 5 4-5 4 5"/>
+      </g>
+    </svg>
+    <svg viewBox="0 0 48 32" aria-hidden="true">
+      <g><circle cx="29" cy="8" r="3"/>
+      <path d="M0 21 13 10 29 24M21 17 34 12 48 22M0 26h48M4 29h9m24 0h9"/>
+      <path d="M24 28V16"/><rect x="13" y="7" width="22" height="13"/><path d="M16 16l4-5 4 5 4-5 4 5"/>
+      </g>
+    </svg>
+    <svg viewBox="0 0 48 32" aria-hidden="true">
+      <g><circle cx="33" cy="8" r="3"/>
+      <path d="M0 21 13 10 29 24M21 17 34 12 48 22M0 26h48M4 29h9m24 0h9"/>
+
+      </g>
+    </svg>
+    <svg viewBox="0 0 48 32" aria-hidden="true">
+      <g><circle cx="37" cy="8" r="3"/>
+      <path d="M0 21 13 10 29 24M21 17 34 12 48 22M0 26h48M4 29h9m24 0h9"/>
+
+      </g>
+    </svg></div>
+      <div class="ex-ruler" aria-hidden="true"><span>0:00</span><span>0:02</span><span>0:04</span><span>0:06</span><span>0:08</span></div>
+      <div class="ex-film ex-filtered" aria-hidden="true">
+    <svg viewBox="0 0 48 32" aria-hidden="true">
+      <g><circle cx="9" cy="8" r="3"/>
+      <path d="M0 21 13 10 29 24M21 17 34 12 48 22M0 26h48M4 29h9m24 0h9"/>
+
+      </g>
+    </svg>
+    <svg viewBox="0 0 48 32" aria-hidden="true">
+      <g><circle cx="13" cy="8" r="3"/>
+      <path d="M0 21 13 10 29 24M21 17 34 12 48 22M0 26h48M4 29h9m24 0h9"/>
+
+      </g>
+    </svg>
+    <svg viewBox="0 0 48 32" aria-hidden="true">
+      <g><circle cx="17" cy="8" r="3"/>
+      <path d="M0 21 13 10 29 24M21 17 34 12 48 22M0 26h48M4 29h9m24 0h9"/>
+
+      </g>
+    </svg>
+    <svg viewBox="0 0 48 32" aria-hidden="true">
+      <g><circle cx="21" cy="8" r="3"/>
+      <path d="M0 21 13 10 29 24M21 17 34 12 48 22M0 26h48M4 29h9m24 0h9"/>
+      <path d="M24 28V16"/><rect x="13" y="7" width="22" height="13"/><path d="M16 16l4-5 4 5 4-5 4 5"/>
+      </g>
+    </svg>
+    <svg viewBox="0 0 48 32" aria-hidden="true">
+      <g><circle cx="25" cy="8" r="3"/>
+      <path d="M0 21 13 10 29 24M21 17 34 12 48 22M0 26h48M4 29h9m24 0h9"/>
+      <path d="M24 28V16"/><rect x="13" y="7" width="22" height="13"/><path d="M16 16l4-5 4 5 4-5 4 5"/>
+      </g>
+    </svg>
+    <svg viewBox="0 0 48 32" aria-hidden="true">
+      <g><circle cx="29" cy="8" r="3"/>
+      <path d="M0 21 13 10 29 24M21 17 34 12 48 22M0 26h48M4 29h9m24 0h9"/>
+      <path d="M24 28V16"/><rect x="13" y="7" width="22" height="13"/><path d="M16 16l4-5 4 5 4-5 4 5"/>
+      </g>
+    </svg>
+    <svg viewBox="0 0 48 32" aria-hidden="true">
+      <g><circle cx="33" cy="8" r="3"/>
+      <path d="M0 21 13 10 29 24M21 17 34 12 48 22M0 26h48M4 29h9m24 0h9"/>
+
+      </g>
+    </svg>
+    <svg viewBox="0 0 48 32" aria-hidden="true">
+      <g><circle cx="37" cy="8" r="3"/>
+      <path d="M0 21 13 10 29 24M21 17 34 12 48 22M0 26h48M4 29h9m24 0h9"/>
+
+      </g>
+    </svg></div>
+      <label class="ex-scale"><span>Start</span><input type="range" min="0" max="5" value="2" aria-label="Start of marked interval">
+        <span class="ex-time"></span></label><div class="ex-note" role="status" aria-atomic="true"></div></div>
+    <p>For one visual category, the experimental check caught 31.9% of annotated time in a small test with only three labeled events across two titles. I kept it out of automatic filtering. The evaluation below explains the limits of that sample.</p>
+    <div class="case-aside"><span class="eyebrow"><span class="spark"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M5 5l14 14m0-14L5 19"/></svg></span> What changed my mind</span><h3>The timeline needed an editor.</h3><p>I could verify that the player followed a rule. The harder question was whether the model had picked out the correct part of the film in the first place.</p></div>
+    </div></div>
+    <a href="/map/#map/feedback" class="postscript"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8a5 5 0 1 1 7 4.6c-1 .4-2 1.4-2 3M12 20v.15"/><circle cx="12" cy="12" r="11"/></svg><span>How many corrections make a preference?</span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><div class="case-links"><h2>Related projects</h2><a class="link-project" href="/project/mesh/"><span aria-hidden="true" class="plate plate-mesh" style="--gx:66.66666666666666%;--gy:50%"></span><div><span class="link-title">MeshLM</span><p>When I correct one scene, am I teaching the player a general rule?</p></div><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a><a class="link-project" href="/project/unscroll/"><span aria-hidden="true" class="plate plate-unscroll" style="--gx:100%;--gy:50%"></span><div><span class="link-title">Unscroll</span><p>I wanted a say in what I read every morning, too.</p></div><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a></div>
+   </article>
+  </main>
+  <footer class="wrap foot">
+    <a class="logotype" href="/"><img src="/assets/rh.svg" width="32" height="32" alt="">Raza Hashmi</a>
+    <a href="mailto:razahashmi93@gmail.com">Email</a><a href="https://github.com/razahashmi" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/raza-hashmi-4b89a675/" target="_blank" rel="noopener">LinkedIn</a><a href="/feed.xml" target="_blank" rel="noopener">RSS</a>
+  </footer>
+</body>
+</html>

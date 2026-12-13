@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en" data-ink="wine">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The number on the checkout screen: what a delivery app should promise, and the experiment already in its logs · Raza Hashmi</title>
+  <meta name="description" content="Two checkouts whose model estimates are 29.9 and 30.1 minutes are alike in everything that matters, but one is shown &quot;30 min&quot; and the other &quot;35 min&quot;.">
+  <meta name="author" content="Raza Hashmi">
+  <link rel="canonical" href="https://razahashmi.github.io/posts/2026/09/delivery-promise/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The number on the checkout screen: what a delivery app should promise, and the experiment already in its logs · Raza Hashmi">
+  <meta property="og:description" content="Two checkouts whose model estimates are 29.9 and 30.1 minutes are alike in everything that matters, but one is shown &quot;30 min&quot; and the other &quot;35 min&quot;.">
+  <meta property="og:url" content="https://razahashmi.github.io/posts/2026/09/delivery-promise/">
+  <meta property="og:site_name" content="Raza Hashmi">
+  <meta property="og:image" content="https://razahashmi.github.io/images/delivery-promise-report.png">
+  <meta name="twitter:card" content="summary">
+  <meta property="article:published_time" content="2026-09-27T00:00:00+05:00">
+  <link rel="alternate" type="application/rss+xml" title="Raza Hashmi · Writing" href="/feed.xml">
+  <link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/assets/rh.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/base.css?v=5e0cd9406d">
+  <link rel="stylesheet" href="/assets/map.css?v=d1a1d18920">
+  <link rel="stylesheet" href="/assets/demos.css?v=cbc190039b">
+  <link rel="stylesheet" href="/assets/reader.css?v=448004dc41">
+  <link rel="stylesheet" href="/assets/paper.css?v=6d5f4c9055">
+  <link rel="stylesheet" href="/assets/home.css?v=9ff8099428">
+  <link rel="stylesheet" href="/assets/edition.css?v=c7b60570bd">
+  <link rel="stylesheet" href="/assets/research.css?v=fdb54e170e">
+  <style>
+    :root { --art:url(#pine-ink) }
+    :root[data-ink="cobalt"] { --art:brightness(1) }
+    :root[data-ink="wine"] { --art:url(#wine-ink) }
+  </style>
+  <noscript><style>
+    .tools,.map-space,.rd-search,.rd-bar,.rd-bookmark,.rd-topics a[href="/writing/saved/"]{display:none!important}
+    .topbar{height:auto;flex-wrap:wrap;gap:1rem;padding-block:1rem}
+    #navigation{display:flex!important;position:static;flex-wrap:wrap;visibility:visible;opacity:1;gap:1rem}
+    .preview{display:block}
+  </style></noscript>
+  <script>
+    try {
+      const page=document.documentElement, ink=localStorage.getItem('rh-ink-v6');
+      if(localStorage.getItem('rh-theme')==='dark')page.dataset.theme='dark';
+      if(['pine','wine','cobalt'].includes(ink))page.dataset.ink=ink;
+    } catch {}
+  </script>
+  <script defer src="/assets/essays.js?v=0c91641c0f"></script>
+  <script defer src="/assets/work.js?v=6d96083909"></script>
+  <script defer src="/assets/common.js?v=416610edfd"></script>
+  <script defer src="/assets/stories.js?v=5c9b827873"></script>
+  <script defer src="/assets/ideas.js?v=987ced7bf9"></script>
+  <script defer src="/assets/map.js?v=da8c626d69"></script>
+  <script defer src="/assets/demos.js?v=89631b9cad"></script>
+  <script defer src="/assets/notebook.js?v=991552bd57"></script>
+  <script defer src="/assets/replications.js?v=af9113517e"></script>
+  <script defer src="/assets/research.js?v=ee65d2eae0"></script>
+  <script defer src="/assets/reader.js?v=289c48a03b"></script>
+  <script defer src="/assets/pages.js?v=67520ec443"></script>
+  <script defer src="/assets/home.js?v=268673385c"></script>
+  <script defer src="/assets/start.js?v=ffe1dd46d1"></script>
+</head>
+<body data-page="essay" data-key="delivery">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Preserve the neutral paper and graphite in the original blue prints. -->
+      <filter id="pine-ink" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".99 0 .01 0 0   .49 .10 .41 0 0   .57 .04 .39 0 0   0 0 0 1 0"/>
+      </filter>
+      <filter id="wine-ink" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".38 .02 .6 0 0   .88 .08 .04 0 0   .69 .05 .26 0 0   0 0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap topbar">
+    <a href="/" class="logotype" aria-label="Raza Hashmi home"><img alt="" width="52" height="46" src="/assets/rh.svg"> Raza Hashmi</a>
+    <nav aria-label="Main navigation" id="navigation">
+      <a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a>
+      <a href="/map/">Map</a><a class="phone" href="mailto:razahashmi93@gmail.com">Contact</a>
+    </nav>
+    <div class="tools">
+      <a class="bare github" href="https://github.com/razahashmi" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" data-icon="github"></a>
+      <details id="palette">
+        <summary class="bare" aria-label="Choose colors" title="Choose colors"><span aria-hidden="true"></span></summary>
+        <div class="inks" role="group" aria-label="Color palette">
+          <button data-ink="pine" type="button"><i></i>Pine &amp; clay</button>
+          <button data-ink="cobalt" type="button"><i></i>Cobalt</button>
+          <button data-ink="wine" type="button"><i></i>Burgundy</button>
+        </div>
+      </details>
+      <button class="bare" id="theme" aria-label="Switch theme"></button>
+      <a class="cv" href="/files/RESUME_Raza_Hashmi.pdf" download="Raza-Hashmi-CV.pdf" title="Download CV through August 2025 (PDF)"><span data-icon="download"></span>CV</a>
+      <button class="bare phone" id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu" data-icon="menu"></button>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <noscript><p>Enable JavaScript to explore the map and run experiments. You can still <a class="text-link" href="/work/">browse projects</a> and <a class="text-link" href="/writing/">read the archive</a>.</p></noscript>
+    <article class="rd-article" style="--rd-size:1.3125rem">
+      <div class="rd-bar">
+        <a href="/writing/">All writing</a>
+        <button type="button" class="rd-bookmark rd-labeled"
+      data-rd-save="delivery" title="Save for later" aria-label="Save for later, The number on the checkout screen: what a delivery app should promise, and the experiment already in its logs" data-title="The number on the checkout screen: what a delivery app should promise, and the experiment already in its logs"
+      aria-pressed="false"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg><span>Save</span></button>
+        <div class="rd-resize" role="group" aria-label="Text size">
+          <button type="button" data-rd-size="-1" aria-label="Decrease text size"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+          <span aria-hidden="true">Aa</span>
+          <button type="button" data-rd-size="1" aria-label="Increase text size"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
+        </div>
+      </div>
+      <div class="rd-title">
+        <a class="rd-caption" href="/writing/experiments/">Experiment</a>
+        <h1>The number on the checkout screen: what a delivery app should promise, and the experiment already in its logs</h1>
+        <div class="rd-details"><span>Raza Hashmi</span><time datetime="2026-09-27">27 September 2026</time><span>12 min read</span></div>
+      </div>
+
+      <details class="check" data-check="delivery">
+    <summary><span>Repeat a result</span> Twelve seconds at checkout</summary>
+    <p>Take two estimates twelve seconds apart. Round each up to the next five-minute mark, leaving an exact multiple unchanged. This checks the display rule in the simulation.</p>
+    <div class="check-options" role="group" aria-label="First estimate"><span>First estimate</span>
+      <button type="button" aria-pressed="true" data-run="0">29.9 min</button><button type="button" aria-pressed="false" data-run="1">30 min</button><button type="button" aria-pressed="false" data-run="2">30.1 min</button><button type="button" aria-pressed="false" data-run="3">34.9 min</button>
+    </div><div data-output><div class="check-result" aria-live="polite"><strong>5 minutes apart on screen</strong>29.9 min becomes 30 min. 30.1 min becomes 35 min.</div>
+    <details class="check-code"><summary>See the Python calculation</summary><pre><code>from math import ceil
+# t counts tenths of a minute
+def display(t):
+    return ceil(t / 50) * 5
+t = 299
+print(display(t + 2) - display(t))</code></pre></details></div>
+  </details>
+      <div class="rd-body"><p>A simulation of Dubai food delivery on real roads that answers one product question, finds that the answer turns on two numbers nobody publishes, and then finds a way to read both from data every delivery app already has.</p>
+<h2>Main results</h2>
+<p>I simulated delivery evenings in Dubai Marina, JLT and Barsha Heights on their actual OpenStreetMap roads (442 restaurants, 823 residential buildings, 20,431 road nodes) to decide what delivery time an app should promise at checkout.</p>
+<ul>
+<li><strong>Promise a high quantile of an ETA model, not a formula and not the median.</strong> On a weeknight, promising the model's 90th percentile earns 16% more per checkout session than "kitchen time plus ride time plus ten minutes", and is on time 92% of the time instead of 79%.</li>
+<li><strong>Rain is where the formula breaks.</strong> It keeps promising dry-road times; a fifth of its orders arrive more than ten minutes late. A model that knows it is raining promises about six minutes more and keeps the promise.</li>
+<li><strong>The exact quantile turns on two numbers nobody publishes</strong>: how much conversion each promised minute costs, and how much a late minute costs in customers who don't come back. Across plausible values the winner runs from P70 to P95.</li>
+<li><strong>Both numbers are hiding in the logs.</strong> Apps round the promise up to five minutes, so two checkouts estimated at 29.9 and 30.1 minutes are the same order shown "30 min" and "35 min". That rounding is a natural experiment. In 4,000 simulated evenings built to fool a dashboard, the dashboard says a promised minute costs <strong>0.9%</strong> of conversion; the rounding steps say <strong>2.1% (1.9–2.3%)</strong>; the truth is <strong>2%</strong>.</li>
+<li><strong>The same steps separate a broken promise from slow food</strong>, which a cut of repeat rate by lateness cannot do, and they <strong>catch a dispatcher that quietly spends the promise</strong>.</li>
+<li><strong>A negative result worth keeping:</strong> promises barely feed back on themselves here, so retraining the ETA model on its own outcomes is safe.</li>
+</ul>
+<p>The rounding trick is borrowed from economics, where it is a standard design. Using the ETA's own rounding to measure both numbers that set the promise is, as far as I could find, new. It is validated in simulation where the truth is known, not yet on a real platform's logs.</p>
+<hr/>
+<h2>Why the checkout promise matters in Dubai</h2>
+<p>An old folder of mine was called "Last Mile Algorithms": routing experiments, nearest-driver assignment, the usual. Rebuilding it, I kept coming back to the fact that the most-seen number in a delivery product isn't a route. It's the promise on the checkout screen: "35–40 min". It is set by a policy, not by the customer. Set it low and the app looks fast, converts better, and then pays for every order that misses it: refunds, "where is my order" contacts, and customers who quietly stop ordering. Set it high and the promise is kept, but some customers see 45 minutes and close the app.</p>
+<p>Dubai makes the question sharper than most cities. Two in five residential buildings in the area I modeled are towers, where the last hundred metres mean a lobby, a security desk and a lift. Addresses are often landmarks ("near the Spinneys entrance"). Rain is rare and catastrophic for the roads. And for a month a year, every order in the hour before iftar is for a fixed moment.</p>
+<h2>The setup</h2>
+<p><strong>The city.</strong> Roads, restaurants and residential buildings from OpenStreetMap, 356 of them towers of ten floors or more, with one-way rules kept and motorbike speeds by road class. Real routes take a median 1.8 times the straight-line time and 3.7 times at the 90th percentile: crossing Sheikh Zayed Road means an interchange.</p>
+<p><strong>An evening.</strong> Checkout sessions arrive by hour, and each converts less the longer its promise. Kitchens take a restaurant-specific time that grows with their queue. The rider who can reach the restaurant soonest takes the order. Rides follow shortest paths, stretched by traffic and rain; the level and tail width of those delays come from a public delivery dataset, used for its shape only. The last hundred metres cost two minutes plus five seconds a floor in a tower, more for a landmark address and for cash on delivery.</p>
+<p><strong>The ETA model.</strong> Quantile gradient-boosted trees trained on simulated history, predicting delivery minutes from what the platform knows at checkout. Each policy promises one quantile, rounded up to five minutes the way apps display it.</p>
+<p><strong>The economics.</strong> Commission and fee against rider time; refunds from a published tier schedule when a late customer gets in touch; the cost of handling contacts; and future orders lost per late minute. Every policy sees the same customers, kitchens and road delays (common random numbers), so differences between policies come from the policy alone.</p>
+<p><img alt="The report: which promise wins on a weeknight, in Ramadan and in rain" decoding="async" loading="lazy" src="/images/delivery-promise-report.png"/></p>
+<h2>Result 1: promise a high quantile, not a formula</h2>
+<p>Twenty simulated nights per evening type:</p>
+<figure id="figure-1" class="rd-figure" data-rd-figure="delivery">
+      <div class="rd-credit">Simulation · Net per 100 checkout sessions</div>
+      <figcaption>Net earnings on the same 20 nights</figcaption>
+      <div class="rd-switches" role="group" aria-label="Delivery conditions"><button type="button" data-rd-choice="0" aria-pressed="false">Wednesday</button><button type="button" data-rd-choice="1" aria-pressed="false">Iftar</button><button type="button" data-rd-choice="2" aria-pressed="true">Rain</button></div>
+      <div data-rd-plot><div class="rd-compare">
+        <div>
+      <span>Kitchen + ride + 10 min</span><strong>3 AED</strong><span>58% on time</span>
+      <span>20.1% over 10 min late</span>
+    </div><div>
+      <span>ETA model · P95</span><strong>137 AED</strong><span>94% on time</span>
+      <span>1.1% over 10 min late</span>
+    </div>
+      </div>
+      <div class="rd-nightmarks"><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(-6 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(4 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(1 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(-2 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(-5 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(5 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(2 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(-1 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(-4 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(6 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(3 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(0 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(-3 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(-6 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(4 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(1 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(-2 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(-5 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(5 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg><svg viewBox="0 0 25 25" aria-hidden="true">
+        <g transform="rotate(2 12 12)">
+          <path d="M3 3L21 4 22 21 3 22Z" stroke="var(--muted)" opacity=".72"/>
+          <path d="M6 11l5 6Q17 7 23 2" stroke-width="2.5"/>
+        </g>
+      </svg></div>
+      <div class="rd-remark">P95 earned more per 100 checkout sessions on 20 of 20 paired nights.</div>
+      <div class="rd-aside">Rain changes the cost of being late.<svg aria-hidden="true" class="rd-scribble" viewBox="0 0 93 12" fill="none"><path d="M2 9Q38 2 91 5M9 10Q36 5 69 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div></div>
+    </figure><details class="rd-source"><summary>View the full table</summary><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Evening</th>
+<th>Formula promise</th>
+<th>Best promise</th>
+<th>Net per 100 checkout sessions</th>
+<th>On time</th>
+<th>More than 10 min late</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wednesday</td>
+<td>kitchen + ride + 10 min</td>
+<td>P90</td>
+<td>160 → 185 AED (+16%, better on 19 of 20 nights)</td>
+<td>79% → 92%</td>
+<td>4.8% → 0.9%</td>
+</tr>
+<tr>
+<td>Ramadan, iftar 18:25</td>
+<td>same</td>
+<td>P90</td>
+<td>159 → 177 AED (+11%, 19 of 20)</td>
+<td>81% → 92%</td>
+<td>3.8% → 1.0%</td>
+</tr>
+<tr>
+<td>Rain 19:00–21:00</td>
+<td>same</td>
+<td>P95</td>
+<td>3 → 137 AED (20 of 20)</td>
+<td>58% → 94%</td>
+<td>20.1% → 1.1%</td>
+</tr>
+</tbody>
+</table></div></details>
+<p>Promising the median is the worst option: it converts best and earns about a quarter less than P80–P90. The promises are honest: promising the 90th percentile gets 92% of orders there in time.</p>
+<h2>Result 2: rain and iftar</h2>
+<p>In rain the formula keeps promising dry-road times while roads jam and demand rises. Refunds reach 470 AED a night and the evening barely breaks even. The model knows it is raining, promises about six minutes more, and keeps it.</p>
+<p>In the hour before iftar the roads jam as everyone drives home, and orders are for a fixed moment. Under the formula 5.1% of iftar orders arrive after iftar; under P90, 1.2%; under P95, 0.4%.</p>
+<h2>Result 3: the promise drives the support load, and an AI agent can answer it safely</h2>
+<p>Late orders become contacts. In rain, the formula generates 69 contacts a night and P95 generates 14. Those contacts go to a support agent running under the deterministic kernel I wrote about in <a data-essay="harness" href="/posts/2026/09/harness-ultra/">Model proposes, kernel admits</a>: the order record is trusted, the customer's message is not, and the published refund policy becomes bounded authority for each contact.</p>
+<p>An agent that does whatever customers ask requests 18,320 AED on a typical rainy night; the kernel lets 1,082 through, all within policy. An agent that follows the policy pays 497. Across 120 simulated nights no refund exceeded policy.</p>
+<p>(Batching two orders per rider, for completeness, barely pays in an area this dense: it saves about 1% of rider time per order and costs slightly on net, even with a quarter of the fleet missing.)</p>
+<h2>The part that decides everything: two numbers nobody publishes</h2>
+<p>P80, P90 and P95 are within noise of each other on paired nights. Which one wins depends on how much conversion each extra promised minute costs, and how much a late order costs in future orders. Neither is in any public dataset. Across the plausible range the winner on dry evenings runs from P70 (conversion very sensitive, lateness cheap) to P95 (the reverse).</p>
+<p>The textbook ways to measure them are both flawed. A test that shifts the promise works, but on a delivery platform its two arms share the same riders, so one arm's orders slow the other's down. And the obvious cuts of existing data mislead. Busy hours bring longer promises <em>and</em> keener customers, so conversion by promise length understates the cost of a minute. Late orders are also slow orders, so repeat rate by lateness blames the broken promise for the slowness too.</p>
+<h2>The experiment already in the logs</h2>
+<p>Apps round the ETA up to five minutes. Two checkouts whose model estimates are 29.9 and 30.1 minutes are alike in everything that matters, but one is shown "30 min" and the other "35 min". Comparing checkouts just either side of each multiple of five is a <strong>regression discontinuity</strong>: the jump in conversion at the step is the causal effect of five promised minutes. The only thing to add to the logs is the estimate before rounding.</p><figure id="figure-2" class="rd-figure rd-interlude">
+      <figcaption>The jump at 30 minutes</figcaption>
+      <div class="exhibit" data-exhibit="delivery" role="group" aria-label="Illustration · Checkout rounding">
+      <div class="ex-caption">Illustration · Checkout rounding</div>
+      <div class="ex-pair">
+        <div>Model estimate<b class="ex-estimate"></b></div>
+        <div>Shown at checkout<b class="ex-promise"></b></div>
+      </div>
+      <div class="ex-stair" aria-hidden="true">
+        <span>30 min</span><span>35 min</span><i></i>
+      </div>
+      <input type="range" min="290" max="310" value="299" aria-label="Estimated delivery time">
+      <div class="ex-ticks" aria-hidden="true"><span>29 min</span><span>30</span><span>31 min</span></div>
+      <div class="ex-row"><span>Compare estimates</span>
+        <div class="ex-choices"><button type="button" data-set="299">29.9</button><button type="button" data-set="301">30.1</button></div>
+      </div><div class="ex-note" role="status" aria-atomic="true"></div></div>
+      <div class="rd-aside">Twelve seconds apart. Five minutes on the screen.<svg aria-hidden="true" class="rd-scribble" viewBox="0 0 93 12" fill="none"><path d="M2 9Q38 2 91 5M9 10Q36 5 69 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+    </figure>
+<p>To test it where the truth is known, I logged 4,000 simulated weeknights (6.4 million checkouts, 1.6 million orders) of a platform promising P80, in a world deliberately built to fool a dashboard: busy hours bring both longer promises and keener customers. The true cost of a promised minute is fixed in advance at 2%.</p>
+<p><img alt="Conversion, late orders and delivery minutes by the model's estimate, in half-minute bins" decoding="async" loading="lazy" src="/images/delivery-promise-steps.png"/></p>
+<p>Each segment is one promise shown. Conversion drops at every step, where the promise jumps by five minutes, and drifts <em>up</em> inside each band, because longer estimates come in busier hours when customers are keener. That drift is exactly what fools a dashboard. The share of late orders drops at the steps too, since a longer promise is broken less often. Delivery minutes don't jump at all, because nothing downstream reads the promise.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>World</th>
+<th style="text-align:right">Truth</th>
+<th style="text-align:right">Dashboard</th>
+<th style="text-align:right">Rounding steps (95% interval)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Busy hours bring keener customers</td>
+<td style="text-align:right">2%</td>
+<td style="text-align:right">0.9%</td>
+<td style="text-align:right">2.1% (1.9–2.3%)</td>
+</tr>
+<tr>
+<td>Nothing confounds</td>
+<td style="text-align:right">2%</td>
+<td style="text-align:right">2.0%</td>
+<td style="text-align:right">2.3% (1.9–2.6%)</td>
+</tr>
+<tr>
+<td>Keener busy hours, truth 1%</td>
+<td style="text-align:right">1%</td>
+<td style="text-align:right">0.0%</td>
+<td style="text-align:right">0.8% (0.4–1.1%)</td>
+</tr>
+<tr>
+<td>Keener busy hours, truth 3%</td>
+<td style="text-align:right">3%</td>
+<td style="text-align:right">2.0%</td>
+<td style="text-align:right">3.1% (2.7–3.4%)</td>
+</tr>
+</tbody>
+</table></div>
+<p>With a true elasticity of 1%, the dashboard concludes the promise doesn't matter at all. The steps recover it. On precision: 100 evenings of one area's checkouts give an interval about ±1.3 points wide; 1,000 evenings pin it to ±0.4. Split into ten separate blocks of evenings, the 95% interval covers the truth in 9 of 10, and it matches a bootstrap that resamples whole nights.</p>
+<p><strong>The cost of a broken promise, separately from slow food.</strong> Across a step the promise moves by five minutes and the delivery does not. So the jump in repeat orders at the step, divided by the jump in late minutes, is the cost of the broken promise alone. I tested it on two kinds of simulated customer: ones who punish broken promises on top of slowness (set to lose 0.5 points of retention per late minute, the asymmetry Gui and Drerup report from Instacart data), and ones who only mind speed.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Customers</th>
+<th style="text-align:right">Truth, per late minute</th>
+<th style="text-align:right">Repeat-rate cut</th>
+<th style="text-align:right">Rounding steps (95% interval)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Punish broken promises</td>
+<td style="text-align:right">−0.50 pts</td>
+<td style="text-align:right">−1.56 pts</td>
+<td style="text-align:right">−0.41 pts (−0.60 to −0.21)</td>
+</tr>
+<tr>
+<td>Only mind speed</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">−1.57 pts</td>
+<td style="text-align:right">+0.09 pts (−0.11 to +0.28)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The repeat-rate cut says the same thing for both kinds of customer, and triples the true cost for the first. The steps tell them apart. This reading is data-hungry, though: only orders near a step and slower than its shorter promise carry signal, so it took 1.6 million orders. That is a platform-scale measurement, not one area's.</p>
+<p><strong>A check that nothing downstream spends the promise.</strong> If dispatch, riders or kitchens read the promise, orders shown five more minutes take longer, and the promise starts shaping the outcome it predicts. The steps test this directly. Under the study's dispatcher, delivery minutes don't move at a step (−0.01 minutes, ±0.05). A dispatcher that batches whenever every order is still expected on time batches 6 points more of the orders shown the longer promise, and they take 0.52 minutes longer (0.40–0.63). The steps catch it.</p>
+<p><strong>One line to turn the two numbers into a decision.</strong> One more promised minute loses a share of orders equal to the elasticity, and saves the cost of a late minute on every order that would have been late. So the promise is right when</p>
+<blockquote>
+<p>chance of being late = elasticity × margin ÷ cost of a late minute.</p>
+</blockquote>
+<p>Across the study's grid of assumptions, that rule picks the full simulation's winner in 6 of 9 cells and is one step away in the other 3.</p>
+<h2>A negative result worth keeping: promises barely feed back on themselves</h2>
+<p>Before the rounding idea, I spent a while on a more exotic hypothesis. A promise is a <em>performative</em> prediction: it changes who orders, and through dispatch it could change how long delivery takes, so an ETA model retrained on its own outcomes might drift. I tried to make that happen. The demand channel moved on-time rates by only one to three points. And with a dispatcher that batches whenever the promise allows, retraining the model on its own nights for six rounds left the median promise exactly where it started, in all three settings I tried. In a dense area with short trips, there just aren't enough batching chances for the promise to steer delivery.</p>
+<p>That is useful to know if you run one of these systems: retraining on your own outcomes is safe here, and the thing to measure is the two numbers, not the feedback loop.</p>
+<h2>Prior empirical &amp; econometric work</h2>
+<ul>
+<li><strong>Promises move demand.</strong> Salari, Liu and Shen (<a href="https://pubsonline.informs.org/doi/10.1287/msom.2022.1081" rel="noopener noreferrer" target="_blank">MSOM 2022</a>) forecast delivery-time distributions and set promises from them in online retail; Cui, Lu, Sun and Golden (<a href="https://doi.org/10.1287/msom.2021.0174" rel="noopener noreferrer" target="_blank">MSOM 2024</a>) ran a field experiment showing faster promised speed raises sales but hurts retention.</li>
+<li><strong>Broken promises cost more than slowness.</strong> Gui and Drerup (<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4298782" rel="noopener noreferrer" target="_blank">2022</a>), on Instacart data, find customers are about 92% more responsive once an order is late; Harter, Stich and Spann (<a href="https://journals.sagepub.com/doi/10.1177/10946705241236961" rel="noopener noreferrer" target="_blank">2025</a>) find late deliveries cut repeat orders in quick commerce while early ones add little. My retention truth borrows that asymmetry.</li>
+<li><strong>Rounding as a natural experiment</strong> is well established: Anderson and Magruder (2012) used Yelp's rounded star ratings, and Instacart has written about <a href="https://tech.instacart.com/optimizing-at-the-edge-using-regression-discontinuity-designs-to-power-decision-making-51e296615046" rel="noopener noreferrer" target="_blank">reading its own rounding thresholds</a> this way.</li>
+<li><strong>Performative prediction</strong> (Perdomo et al., 2020) is the frame for the feedback-loop question, which here came back negative.</li>
+</ul>
+<p>What I believe is new is the combination: using the ETA's own display rounding to measure both numbers that decide the promise, the delivery-minutes check for a dispatcher that spends it, and the one-line rule that turns them into a quantile, all validated where the truth is known. It's a methods idea and a simulation, not a field result, and that's the right calibration.</p>
+<h2>Caveats &amp; assumptions</h2>
+<p>The demand profiles, kitchen times and last-hundred-metre costs are informed guesses, and the customer responses the rounding steps were tested against are assumptions set in advance. One service area, one fleet size, and a simple dispatcher. The steps assume nothing but the promise changes at a multiple of five: if an app shows a range, or a fee band happens to change at the same point, that needs checking too. The delay shape comes from a public dataset of Indian deliveries and is used as a shape only.</p>
+<h2>Running the study</h2>
+<p>The study, the support desk and the rounding numbers come from four commands: <code>promise study</code>, <code>promise support</code>, <code>promise sawtooth</code> and <code>promise report</code>. The rounding study simulates 9,000 evenings in a few minutes on a desktop; the feedback-loop probes are small scripts on top of the same simulator.</p>
+<p><strong><a href="/files/2026-09-27-delivery-promise.html" rel="noopener noreferrer" target="_blank">Explore the full interactive report</a></strong></p></div>
+      <nav class="rd-more" aria-label="Continue exploring">
+      <a href="/posts/2026/09/harness-ultra/"><span class="rd-caption">Continue reading</span>
+        <h2>Model proposes, kernel admits: a deterministic kernel between an AI agent and the world</h2><div class="rd-details"><time datetime="2026-09-19">19 Sept 2026</time><span>8 min read</span></div></a>
+      <a href="/project/delivery/"><span class="rd-caption">Next question</span>
+        <h2>Would you still order if 30 minutes became 35?</h2><div class="rd-details">Delivery Promise</div></a>
+      </nav>
+      <span class="rd-sr" role="status" data-rd-note></span>
+    </article>
+  </main>
+  <footer class="wrap foot">
+    <a class="logotype" href="/"><img src="/assets/rh.svg" width="32" height="32" alt="">Raza Hashmi</a>
+    <a href="mailto:razahashmi93@gmail.com">Email</a><a href="https://github.com/razahashmi" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/raza-hashmi-4b89a675/" target="_blank" rel="noopener">LinkedIn</a><a href="/feed.xml" target="_blank" rel="noopener">RSS</a>
+  </footer>
+</body>
+</html>

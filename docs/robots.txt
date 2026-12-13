@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://razahashmi.github.io/sitemap.xml

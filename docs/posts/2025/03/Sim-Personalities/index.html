@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-ink="wine">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Building a Sandbox for Human Behavior · Raza Hashmi</title>
+  <meta name="description" content="Traditional research only captures what people say or post—but what about everyone else?">
+  <meta name="author" content="Raza Hashmi">
+  <link rel="canonical" href="https://razahashmi.github.io/posts/2025/03/Sim-Personalities/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Building a Sandbox for Human Behavior · Raza Hashmi">
+  <meta property="og:description" content="Traditional research only captures what people say or post—but what about everyone else?">
+  <meta property="og:url" content="https://razahashmi.github.io/posts/2025/03/Sim-Personalities/">
+  <meta property="og:site_name" content="Raza Hashmi">
+  <meta property="og:image" content="https://razahashmi.github.io/images/profile.jpeg">
+  <meta name="twitter:card" content="summary">
+  <meta property="article:published_time" content="2025-03-21T00:00:00+05:00">
+  <link rel="alternate" type="application/rss+xml" title="Raza Hashmi · Writing" href="/feed.xml">
+  <link rel="preload" href="/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/assets/rh.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/base.css?v=5e0cd9406d">
+  <link rel="stylesheet" href="/assets/map.css?v=d1a1d18920">
+  <link rel="stylesheet" href="/assets/demos.css?v=cbc190039b">
+  <link rel="stylesheet" href="/assets/reader.css?v=448004dc41">
+  <link rel="stylesheet" href="/assets/paper.css?v=6d5f4c9055">
+  <link rel="stylesheet" href="/assets/home.css?v=9ff8099428">
+  <link rel="stylesheet" href="/assets/edition.css?v=c7b60570bd">
+  <link rel="stylesheet" href="/assets/research.css?v=fdb54e170e">
+  <style>
+    :root { --art:url(#pine-ink) }
+    :root[data-ink="cobalt"] { --art:brightness(1) }
+    :root[data-ink="wine"] { --art:url(#wine-ink) }
+  </style>
+  <noscript><style>
+    .tools,.map-space,.rd-search,.rd-bar,.rd-bookmark,.rd-topics a[href="/writing/saved/"]{display:none!important}
+    .topbar{height:auto;flex-wrap:wrap;gap:1rem;padding-block:1rem}
+    #navigation{display:flex!important;position:static;flex-wrap:wrap;visibility:visible;opacity:1;gap:1rem}
+    .preview{display:block}
+  </style></noscript>
+  <script>
+    try {
+      const page=document.documentElement, ink=localStorage.getItem('rh-ink-v6');
+      if(localStorage.getItem('rh-theme')==='dark')page.dataset.theme='dark';
+      if(['pine','wine','cobalt'].includes(ink))page.dataset.ink=ink;
+    } catch {}
+  </script>
+  <script defer src="/assets/essays.js?v=0c91641c0f"></script>
+  <script defer src="/assets/work.js?v=6d96083909"></script>
+  <script defer src="/assets/common.js?v=416610edfd"></script>
+  <script defer src="/assets/stories.js?v=5c9b827873"></script>
+  <script defer src="/assets/ideas.js?v=987ced7bf9"></script>
+  <script defer src="/assets/map.js?v=da8c626d69"></script>
+  <script defer src="/assets/demos.js?v=89631b9cad"></script>
+  <script defer src="/assets/notebook.js?v=991552bd57"></script>
+  <script defer src="/assets/replications.js?v=af9113517e"></script>
+  <script defer src="/assets/research.js?v=ee65d2eae0"></script>
+  <script defer src="/assets/reader.js?v=289c48a03b"></script>
+  <script defer src="/assets/pages.js?v=67520ec443"></script>
+  <script defer src="/assets/home.js?v=268673385c"></script>
+  <script defer src="/assets/start.js?v=ffe1dd46d1"></script>
+</head>
+<body data-page="essay" data-key="personas">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Preserve the neutral paper and graphite in the original blue prints. -->
+      <filter id="pine-ink" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".99 0 .01 0 0   .49 .10 .41 0 0   .57 .04 .39 0 0   0 0 0 1 0"/>
+      </filter>
+      <filter id="wine-ink" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".38 .02 .6 0 0   .88 .08 .04 0 0   .69 .05 .26 0 0   0 0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap topbar">
+    <a href="/" class="logotype" aria-label="Raza Hashmi home"><img alt="" width="52" height="46" src="/assets/rh.svg"> Raza Hashmi</a>
+    <nav aria-label="Main navigation" id="navigation">
+      <a href="/work/">Work</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/about/">About</a>
+      <a href="/map/">Map</a><a class="phone" href="mailto:razahashmi93@gmail.com">Contact</a>
+    </nav>
+    <div class="tools">
+      <a class="bare github" href="https://github.com/razahashmi" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" data-icon="github"></a>
+      <details id="palette">
+        <summary class="bare" aria-label="Choose colors" title="Choose colors"><span aria-hidden="true"></span></summary>
+        <div class="inks" role="group" aria-label="Color palette">
+          <button data-ink="pine" type="button"><i></i>Pine &amp; clay</button>
+          <button data-ink="cobalt" type="button"><i></i>Cobalt</button>
+          <button data-ink="wine" type="button"><i></i>Burgundy</button>
+        </div>
+      </details>
+      <button class="bare" id="theme" aria-label="Switch theme"></button>
+      <a class="cv" href="/files/RESUME_Raza_Hashmi.pdf" download="Raza-Hashmi-CV.pdf" title="Download CV through August 2025 (PDF)"><span data-icon="download"></span>CV</a>
+      <button class="bare phone" id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu" data-icon="menu"></button>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <noscript><p>Enable JavaScript to explore the map and run experiments. You can still <a class="text-link" href="/work/">browse projects</a> and <a class="text-link" href="/writing/">read the archive</a>.</p></noscript>
+    <article class="rd-article" style="--rd-size:1.3125rem">
+      <div class="rd-bar">
+        <a href="/writing/">All writing</a>
+        <button type="button" class="rd-bookmark rd-labeled"
+      data-rd-save="personas" title="Save for later" aria-label="Save for later, Building a Sandbox for Human Behavior" data-title="Building a Sandbox for Human Behavior"
+      aria-pressed="false"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4Z"/></svg><span>Save</span></button>
+        <div class="rd-resize" role="group" aria-label="Text size">
+          <button type="button" data-rd-size="-1" aria-label="Decrease text size"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+          <span aria-hidden="true">Aa</span>
+          <button type="button" data-rd-size="1" aria-label="Increase text size"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
+        </div>
+      </div>
+      <div class="rd-title">
+        <a class="rd-caption" href="/writing/essays/">Essay</a>
+        <h1>Building a Sandbox for Human Behavior</h1>
+        <div class="rd-details"><span>Raza Hashmi</span><time datetime="2025-03-21">21 March 2025</time><span>2 min read</span></div>
+      </div>
+
+
+      <div class="rd-body"><p>It all started with a simple walk to class. Back at university, there were two distinct pathways to the lecture hall. Both were the exact same distance, had the same view, and took the same amount of time. Yet, I noticed something strange: people rarely picked a path at random. One route always seemed to pull more people than the other.</p>
+<p>I used to spend my walks wondering why. Was it a subconscious "nudge" from a friend leading the group? Did the introverts instinctively peel off to the quieter path to avoid the crowd? It became clear that the decision wasn't about the geometry of the road—it was about the psychology of the walker.</p>
+<p>That curiosity followed me after graduation into my work at a survey company. I saw those same invisible forces at play, observing how personality traits and context could subtly shift how people answered questions. Traditional research only captures what people <em>say</em> or <em>post</em>—but what about everyone else? The ones who read, consider, and choose <em>not</em> to engage?</p>
+<p>So I built a sandbox to simulate the complete picture: <strong>300 AI personas</strong>, each with distinct personalities, ideologies, and interests, exposed to <strong>3,000 real tweets</strong>. Every persona processes content through a stochastic cognitive pipeline—evaluating relevance, tracking emotional state, and deciding whether to engage. The result? <strong>3,317 engagement events</strong> with realistic power-law distributions, social cascades through small-world networks, and traceable decision paths showing exactly why each persona did or didn't respond.</p>
+<p>This isn't just a simulation—it's a research instrument. You can trace precisely which cognitive gates filtered out each persona, what would need to change to tip the outcome, and how different personality types respond to identical content. The full technical breakdown, visualizations, and system architecture are all documented below.</p>
+<p><strong><a href="/files/2025-03-21-Personalities-Sim.html" rel="noopener noreferrer" target="_blank">Explore the complete simulation</a></strong></p></div>
+      <nav class="rd-more" aria-label="Continue exploring">
+      <a href="/posts/2026/09/infinite-city/"><span class="rd-caption">Continue reading</span>
+        <h2>Infinite City: an endless, deterministic city where you can follow any resident and ask why</h2><div class="rd-details"><time datetime="2026-10-05">5 Oct 2026</time><span>7 min read</span></div></a>
+      <a href="/project/unscroll/"><span class="rd-caption">Next question</span>
+        <h2>How do you know when you’re done reading?</h2><div class="rd-details">Unscroll</div></a>
+      </nav>
+      <span class="rd-sr" role="status" data-rd-note></span>
+    </article>
+  </main>
+  <footer class="wrap foot">
+    <a class="logotype" href="/"><img src="/assets/rh.svg" width="32" height="32" alt="">Raza Hashmi</a>
+    <a href="mailto:razahashmi93@gmail.com">Email</a><a href="https://github.com/razahashmi" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/raza-hashmi-4b89a675/" target="_blank" rel="noopener">LinkedIn</a><a href="/feed.xml" target="_blank" rel="noopener">RSS</a>
+  </footer>
+</body>
+</html>

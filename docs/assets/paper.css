@@ -1,0 +1,183 @@
+/* Paper, text, print and annotation have separate values for each colorway. */
+:root {
+  --paper:#faf8f0; --ink:#142b27; --body:#293b36; --muted:#4c6059;
+  --soft:#eeeee4; --rule:#cbd2c7; --accent:#006053; --annotation:#a2371d;
+  --rose:#bb4529; --orange:#a44a17; --blue:#2456a0; --green:#06674d;
+}
+:root[data-ink=cobalt] {
+  --paper:#fbfaf6; --ink:#171d29; --body:#303846; --muted:#505c70;
+  --soft:#eef1f6; --rule:#cbd1dc; --accent:#164bd8; --annotation:#aa3327;
+  --rose:#bd362e; --blue:#164bd8;
+}
+:root[data-ink=wine] {
+  --paper:#fcf7f0; --ink:#2f1f22; --body:#463437; --muted:#6a5254;
+  --soft:#f2eae4; --rule:#ddccc4; --accent:#891d43; --annotation:#8d5307;
+  --rose:#a4560a;
+}
+:root[data-theme=dark] {
+  --paper:#102320; --ink:#fbfaf1; --body:#e1e8e4; --muted:#b4cbc3;
+  --soft:#1e3430; --rule:#39504a; --accent:#8ae2c7; --annotation:#ffac8b;
+  --rose:#ff956f; --blue:#94bbff; --green:#8fddbd; --orange:#ffb27e;
+}
+:root[data-ink=cobalt][data-theme=dark] {
+  --paper:#171a21; --ink:#faf8f0; --body:#e0e4ec; --muted:#bdc5d3;
+  --soft:#222731; --rule:#404450; --accent:#9cbaff; --annotation:#ffa69c;
+  --rose:#ff938d;
+}
+:root[data-ink=wine][data-theme=dark] {
+  --paper:#251a20; --ink:#fff7ef; --body:#eee2e2; --muted:#d6bfbe;
+  --soft:#38272e; --rule:#574048; --accent:#ffa6c4; --annotation:#ffc075;
+  --rose:#ffac65;
+}
+::selection { color:var(--paper); background:var(--accent) }
+.plate,.logotype img { filter:var(--art) }
+[data-theme=dark] .plate { filter:var(--art) invert(1) hue-rotate(180deg) saturate(1.12) }
+[data-theme=dark] .logotype img { filter:var(--art) brightness(2.12) }
+
+/* A print swatch beside the day/night control. */
+#palette { position:relative }
+#palette summary { list-style:none; cursor:pointer; display:flex; align-items:center }
+#palette summary::-webkit-details-marker { display:none }
+#palette summary span,.inks i {
+  display:block; width:1.19rem; height:1.19rem; border-radius:50%;
+  background:linear-gradient(135deg,var(--accent) 47%,var(--paper) 48% 52%,var(--annotation) 53%);
+}
+#palette summary:hover span,#palette[open] summary span { outline:1px solid var(--muted); outline-offset:3px }
+.inks {
+  position:absolute; top:calc(100% + .65rem); right:-2.9rem; min-width:12.3rem;
+  padding:.39rem; background:var(--paper); border:1px solid var(--rule);
+  box-shadow:0 8px 28px #161a1921; border-radius:.67rem;
+}
+.inks button { display:flex; gap:.75rem; align-items:center; padding:.68rem .72rem; width:100%; font-size:.945rem; border-radius:.43rem }
+.inks [aria-pressed=true] { font-weight:600 }
+.inks [aria-pressed=true]::after { content:'✓'; margin-left:auto; color:var(--accent) }
+.inks button:hover,.inks button:focus-visible { background:var(--soft) }
+.inks [data-ink=pine] i { --accent:#007460; --annotation:#c75532 }
+.inks [data-ink=cobalt] i { --accent:#2658dd; --annotation:#c44130 }
+.inks [data-ink=wine] i { --accent:#922248; --annotation:#c4821e }
+
+/* The introduction and routes into the work. */
+.signature h1 svg,.pen-strokes { stroke:var(--annotation) }
+.hand-note { color:var(--annotation); left:45%; top:.7%; transform:translateX(-50%) rotate(-7deg); text-align:center }
+.hand-note span { display:block }
+.signature p { line-height:1.54; letter-spacing:-.012em }
+.signature p a { color:var(--accent); text-decoration-color:color-mix(in srgb,var(--accent) 48%,var(--paper)) }
+.signature p a:hover { text-decoration-color:currentColor; text-decoration-thickness:2px }
+.shortcuts { margin-top:2.05rem; gap:clamp(1rem,1.7vw,1.8rem) }
+.shortcuts a { min-height:2.85em }
+.shortcuts a:first-child { border-radius:.42rem; background:var(--accent); color:var(--paper); padding:.71em 1.04em }
+.shortcuts a:first-child:hover { background:var(--ink) }
+.shortcuts a:first-child .glyph { color:inherit }
+.shortcuts a:last-child { color:var(--ink) }
+.shortcuts a:last-child:hover { color:var(--accent) }
+
+/* Captions belong to the seven-project opening only. The close-up already has its story. */
+.preview:not(.examining) .g-name {
+  font-size:clamp(.94rem,2.28cqw,1.19rem); letter-spacing:-.015em;
+  top:calc(100% + .24rem); line-height:1.14; text-align:center;
+}
+.caption {
+  color:var(--muted); display:block; font:400 clamp(.83rem,1.97cqw,1rem)/1.25 var(--sans);
+  letter-spacing:-.01em; margin-top:.18em;
+}
+.preview:not(.examining) .map-meta { margin-top:clamp(1.65rem,2.7vw,2.9rem); font-size:clamp(.87rem,1.12vw,1rem) }
+.preview:not(.examining) .to-map { color:var(--accent); font-weight:600 }
+.preview:not(.examining) .tracing .mark:not(.aim,.neighbor) { opacity:1 }
+.strand { color:color-mix(in srgb,var(--accent) 67%,var(--paper)) }
+.preview:not(.examining) .strand .line { stroke-width:1.5px }
+.preview:not(.examining) .strand .bead { opacity:0; transition:opacity .2s }
+.preview:not(.examining) .strand.lit .bead { opacity:1 }
+.preview:not(.examining) .tracing .strand:not(.lit) { opacity:.55 }
+.preview:not(.examining) .mark.aim .print { transform:scale(1.055) rotate(-3deg) }
+.preview:not(.examining) .mark.aim .g-name { text-decoration:underline; text-underline-offset:.14em }
+
+/* Keep the title and interactive invitations distinct from the reading column. */
+.rd-bar,.rd-title { max-width:49rem }
+.rd-title h1 { line-height:1.1; letter-spacing:-.034em }
+.rd-article .rd-jumps button { color:var(--accent); font:400 1.4rem/1.28 Caveat,cursive; padding:.12rem 0 }
+.rd-article .rd-jumps button:hover { text-decoration:underline }
+@media(max-width:1120px) {
+  .shortcuts { margin-top:1.6rem; gap:.9rem }
+  .shortcuts a:first-child { padding:.66em .81em }
+  .preview:not(.examining) .map-meta { gap:.83rem }
+  .preview:not(.examining) .opening-tools { gap:.83rem }
+  .opening-tools a,.preview:not(.examining) .to-map { border-left:1px solid var(--rule); padding-left:.83rem }
+}
+@media(min-width:781px) and (max-width:960px) {
+  .tools .github { display:none }
+  .topbar,.topbar nav { gap:1.1rem }
+  .topbar .logotype { gap:.45rem }
+  .shortcuts { gap:.65rem }
+  .shortcuts a:last-child .glyph { display:none }
+  .shortcuts a { font-size:.86rem }
+  .preview:not(.examining) .map-stage { aspect-ratio:800/670 !important }
+  .preview:not(.examining) .map-meta { font-size:.825rem }
+}
+@media(min-width:571px) and (max-width:780px) {
+  .preview:not(.examining) .map-stage { aspect-ratio:800/650 !important }
+}
+@media(max-width:780px) {
+  .signature p { font-size:1.08rem; line-height:1.5 }
+  .shortcuts { gap:1.35rem; margin-top:1.3rem }
+
+  .preview:not(.examining) .map-meta { margin-top:1.58rem }
+}
+@media(max-width:570px) {
+  .tools { gap:.36rem }
+  .signature p { font-size:1.045rem; line-height:1.5 }
+  .shortcuts { margin-top:1.1rem; gap:1.12rem }
+  .shortcuts a { font-size:.93rem }
+  .preview:not(.examining) .g-name { font-size:clamp(.818rem,4.11cqw,.98rem); top:calc(100% + .12rem) }
+  .caption { font-size:clamp(.78rem,3.8cqw,.88rem); letter-spacing:-.02em; margin-top:.11rem }
+  .preview:not(.examining) .strand .line { stroke-width:1.2px }
+  .preview:not(.examining) .map-meta { margin-top:1.87rem }
+  .hand-note { left:48%; top:3%; font-size:clamp(1rem,4.85cqw,1.38rem) }
+  .preview:not(.examining) .mark[data-point=city] .g-name { left:50% }
+  .preview:not(.examining) .pin { width:24px }
+  .preview:not(.examining) .g-name { box-shadow:0 0 4px 1px var(--paper) }
+}
+@media(max-width:365px) {
+  .tools { gap:.17rem }
+  .topbar .logotype { gap:.29rem; font-size:1.28rem }
+  .topbar .logotype img { width:28px }
+  .topbar .cv { padding:.43rem .46rem }
+  .topbar .cv span { display:none }
+  .shortcuts { gap:.89rem }
+  .shortcuts a { font-size:.87rem; gap:.27rem }
+  .signature p { font-size:1rem }
+  .shortcuts a:first-child { padding-inline:.75em }
+  .shortcuts a:last-child .glyph { display:none }
+}
+
+/* Use the tall atlas on small tablets too, keeping type at a readable size. */
+@media(min-width:861px) and (max-width:1120px) {
+  .large:not(.examining) .g-name { font-size:clamp(.84rem,1.57cqw,1rem) }
+  .large:not(.examining) .scribble { font-size:clamp(1.06rem,1.95cqw,1.35rem) }
+}
+@media(max-width:860px) {
+  .large:not(.examining) .map-space { max-width:34rem }
+  .large:not(.examining) .mark .g-name,.examining .mark .g-name {
+    font-size:clamp(.82rem,3.58cqw,1.03rem); letter-spacing:-.025em
+  }
+  .large:not(.examining) .mark .scribble,.examining .mark .scribble {
+    font-size:clamp(1.03rem,4.72cqw,1.51rem); gap:.15em
+  }
+  .large:not(.examining) .mark :is(.qm,.spark) { position:absolute; top:-1.2em; left:43%; font-size:.86em }
+}
+@media(max-width:460px) {
+  .large:not(.examining) .map-stage { aspect-ratio:710/1870 !important }
+  .examining .map-stage:has(.chosen) { aspect-ratio:876/760 !important }
+  .large:not(.examining) .map-meta,.examining .map-meta { margin-top:2.25rem }
+}
+@media(max-width:400px) {
+  .large .mark .g-name,.examining .mark .g-name {
+    white-space:normal; width:max-content; max-width:6.5em; text-wrap:balance
+  }
+  .large:not(.examining) .mark[data-point=employee], .large:not(.examining) .mark[data-point=harness] { top:5.3% }
+}
+@media(max-width:350px) {
+  .large:not(.examining) .map-stage { aspect-ratio:710/2060 !important }
+  .examining .map-stage:has(.chosen) { aspect-ratio:876/865 !important }
+  .large:not(.examining) .mark .g-name,.examining .mark .g-name { font-size:.79rem }
+  .large:not(.examining) .mark .scribble,.examining .mark .scribble { font-size:.98rem }
+}

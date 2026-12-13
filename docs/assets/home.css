@@ -1,0 +1,45 @@
+/* The longer introduction fits alongside the same seven drawings. */
+.signature { padding-bottom:1.15rem }
+.signature p { max-width:22.5em; text-wrap:balance; line-height:1.52; font-size:clamp(1.085rem,1.46vw,1.4rem) }
+.signature p+p { margin-top:.85em }
+.signature p .founder:hover { text-decoration:underline; text-underline-offset:.17em }
+.shortcuts { margin-top:1.75rem }
+.trial { min-width:0 }
+.trial-note { font:400 clamp(1.28rem,1.73vw,1.66rem)/1.12 Caveat,cursive; color:var(--annotation); margin-bottom:.85rem }
+.show-bio h3 { text-wrap:balance }
+#active-question:focus-visible { outline:2px solid var(--accent); outline-offset:5px }
+#experiment-panel .link-project { text-align:left; width:100%; gap:1.05rem }
+#experiment-panel .link-project .glyph { color:var(--accent); display:block; transition:transform .18s }
+#experiment-panel .link-project:hover .glyph { transform:translateX(.22rem) }
+.experiment-name { display:block; color:var(--muted); font-size:.91rem; line-height:1.3; margin-bottom:.33rem }
+.experiment-title { display:block; font:400 clamp(1.32rem,1.85vw,1.8rem)/1.16 var(--serif); letter-spacing:-.024em; text-wrap:pretty }
+@media(min-width:961px) and (max-width:1120px){
+  .signature p { font-size:1.065rem }
+}
+@media(max-width:960px){
+  .signature { padding-bottom:0 }
+  .signature p { font-size:1rem; line-height:1.48 }
+  .shortcuts { margin-top:1.3rem }
+}
+@media(max-width:780px){
+  .signature p { font-size:1.06rem; max-width:none }
+  .signature p+p { margin-top:.72em }
+}
+@media(max-width:620px){
+  .signature p { font-size:1.02rem; line-height:1.48 }
+  .shortcuts { margin-top:1.14rem }
+  .spotlight .split-line { display:flex; gap:.65rem }
+  .spotlight .split-line h2 { font-size:clamp(1.72rem,7.5vw,2rem) }
+  .spotlight .split-line .text-link { font-size:.88rem; gap:.19rem }
+  .spotlight .split-line .glyph { width:1rem }
+  .trial { margin-top:1.45rem }
+  .trial .demo-sheet { margin-top:0 }
+  #experiment-panel .link-project { gap:.9rem; padding-block:1.2rem }
+  #experiment-panel .link-project .plate { width:3.15rem }
+  .experiment-name {font-size:.85rem}
+}
+@media(max-width:365px){
+  .signature p { font-size:1rem }
+  .spotlight .split-line .glyph { display:none }
+  .spotlight .split-line h2 { font-size:1.6rem }
+}

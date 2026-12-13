@@ -1,0 +1,110 @@
+/* Three current projects sit a little closer to the reader. */
+.preview:not(.examining) .mark:is([data-point=archeode],[data-point=mesh],[data-point=unscroll]){
+  width:calc(var(--w) * 1.16); color:var(--accent); translate:0 -3%;
+}
+.preview:not(.examining) .mark:is([data-point=archeode],[data-point=mesh],[data-point=unscroll]) .g-name{
+  font-size:clamp(1.02rem,2.6cqw,1.35rem); letter-spacing:-.025em;
+}
+.preview:not(.examining) .mark[data-point=mesh] { translate:-4% -5% }
+.preview:not(.examining) .mark[data-point=unscroll] { translate:0 -5% }
+.preview:not(.examining) .mark[data-point=archeode] { translate:1% -2% }
+.preview:not(.examining) .pin[data-point=misses] { left:71.2% }
+.preview:not(.examining) .map-meta { margin-top:clamp(2.5rem,3.4vw,3.8rem) }
+@media(max-width:570px){
+  .preview:not(.examining) .mark:is([data-point=archeode],[data-point=mesh],[data-point=unscroll]){ width:calc(var(--w) * 1.105) }
+  .preview:not(.examining) .mark:is([data-point=archeode],[data-point=mesh],[data-point=unscroll]) .g-name{font-size:clamp(.9rem,4.5cqw,1.08rem)}
+  .preview:not(.examining) .pin[data-point=misses]{ left:80%; top:69.5% }
+  .preview:not(.examining) .map-meta {margin-top:1.95rem}
+}
+/* One page from the notebook and three marginal entries. */
+.note-spread,.shape-proof { display:grid; gap:6%; grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
+.note-spread { margin-top:1.75rem; align-items:center }
+.lead-note { display:block; padding-block:1.1rem }
+.lead-note h3 { font-size:clamp(2.25rem,3.48vw,3.45rem); margin:1rem 0 .68rem; text-wrap:balance; line-height:1.03 }
+.lead-note p {font-size:clamp(1rem,1.32vw,1.18rem); max-width:42ch }
+.pen-line,.note-margin { display:flex; align-items:center; gap:.55rem; color:var(--annotation); font:400 clamp(1.32rem,2vw,1.73rem)/1.18 Caveat,cursive }
+.pen-line {margin-top:1.35rem}
+.other-notes a { display:grid; grid-template-columns:3.6rem minmax(0,1fr) auto; align-items:center; gap:1.12rem; padding:1.07rem 0 }
+.other-notes a+a { border-top:1px solid var(--rule) }
+.other-notes a:hover .plate { transform:rotate(-5deg) }
+.entry-caption,.note-name {display:block}
+.entry-caption,.kind-caption {font:400 .89rem/1.4 var(--sans);color:var(--muted)}
+.note-name {font:400 clamp(1.26rem,1.8vw,1.72rem)/1.13 var(--serif);letter-spacing:-.026em;margin-top:.3rem}
+.other-notes .glyph {color:var(--accent)}
+.correspondence {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6%}
+.correspondence p {max-width:55ch;font-size:1.085rem}
+.correspondence h2 {color:var(--accent)}
+.shape-proof {grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.4rem 4%; padding:2.2rem 0 1.2rem; border-top:1px solid var(--rule)}
+.shape-proof h2 {grid-column:1/-1; font-size:clamp(1.9rem,3vw,2.7rem)}
+.shape-proof h3 {font-size:1.55rem;color:var(--accent);margin-bottom:.55rem}
+.aside-note {display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .75rem; border-top:1px solid var(--rule); padding:1.55rem 0 .45rem;font:400 1.58rem/1.2 var(--serif)}
+.aside-note span {font:400 1.45rem/1 Caveat,cursive;color:var(--annotation)}
+.aside-note .glyph {color:var(--accent)}
+/* Archive and reading */
+.rd-archive .rd-head {margin-bottom:1.6rem}
+.rd-archive .rd-topics {display:flex; flex-wrap:wrap; gap:.25rem clamp(1.05rem,2.8vw,2.7rem); font-size:1.02rem}
+.rd-archive .rd-topics a:last-child {margin-left:auto}
+.rd-archive .rd-feature {margin-bottom:0; border-bottom:0}
+.rd-archive .section-description {font:400 clamp(1.16rem,2.1vw,1.4rem)/1.42 var(--serif);padding:1.4rem 0; border-top:1px solid var(--rule); margin-top:-1px; color:var(--body)}
+.rd-archive .rd-interactive {font-size:.86rem; color:var(--accent); font-style:normal}
+.rd-row .kind-caption {display:block;color:var(--annotation);margin-bottom:.32rem}
+.note-project,.note-end,.check {margin-inline:auto;max-width:42rem}
+.note-project {display:flex; gap:.7rem; align-items:center;color:var(--accent); font-size:.96rem; font-weight:500; margin-bottom:1.45rem; width:100%}
+.note-project .plate {width:3.9rem}
+.note-end {padding-block:1.7rem .3rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap; justify-content:space-between}
+.note-end .text-link {font-size:.91rem}
+body[data-page=note] .rd-title {max-width:42rem; padding-bottom:1.25rem}
+body[data-page=note] .rd-bar {max-width:42rem}
+/* Each small check recomputes a transparent subset of the experiment. */
+.rd-article .check { border-block:1px solid var(--rule); margin-bottom:1.65rem; font:400 .98rem/1.54 var(--sans) }
+.rd-article .check > summary {padding:1.08rem 0;cursor:pointer}
+.check > summary span {color:var(--accent);margin-right:.7rem;font-weight:600}
+.rd-article .check p {max-width:65ch;line-height:1.55}
+.check-options {display:flex;align-items:center;flex-wrap:wrap;gap:.54rem 1rem; margin:1.1rem 0}
+.check-options span {font-size:.9rem; color:var(--muted)}
+.rd-article .check-options button { padding:.4rem 0; border-bottom:2px solid transparent; font-weight:500 }
+.rd-article .check-options button:is([aria-pressed=true],:hover){border-color:currentColor;color:var(--accent)}
+.check-result {display:grid;gap:.25rem; padding:.35rem 0 .9rem; color:var(--body)}
+.check-result strong {font:400 clamp(1.55rem,2.85vw,2.1rem)/1.12 var(--serif);letter-spacing:-.025em; color:var(--ink)}
+.check-code {margin-bottom:1.3rem}
+.check-code summary {color:var(--accent); cursor:pointer; font-size:.93rem}
+.check-code pre {padding:1rem; background:var(--soft);overflow:auto; font:400 .93rem/1.5 var(--mono)}
+.rs-sources {margin-top:1.45rem; max-width:46rem}
+.rs-sources summary {color:var(--accent); font-weight:500; cursor:pointer}
+.rs-sources p {margin-top:.75rem; font:400 1rem/1.6 var(--sans)}
+.rd-article .check[data-check=adaptive] .check-options {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.35rem}
+.check[data-check=adaptive] .check-options span {grid-column:1/-1}
+@media(max-width:860px){
+  .correspondence {display:flex;flex-direction:column;align-items:flex-start;gap:.8rem}
+  .note-spread {gap:4%}
+  .other-notes a {grid-template-columns:3rem minmax(0,1fr) auto;gap:.68rem}
+  .shape-proof {grid-template-columns:1fr}
+}
+@media(max-width:690px){
+  .note-spread {display:block; margin-top:.45rem}
+  .lead-note {padding:1.2rem 0 1.45rem}
+  .lead-note h3 {font-size:2.06rem}
+  .other-notes a {border-top:1px solid var(--rule)}
+  .rd-archive .rd-topics {font-size:.93rem;gap:0 .83rem}
+  .rd-archive .rd-topics a {padding:.61rem 0}
+  .rd-archive .rd-topics a:last-child {margin-left:0}
+  .rd-archive .rd-head {margin-bottom:.85rem}
+  .check > summary span {display:inline-block}
+  .check > summary {text-wrap:pretty}
+}
+@media(max-width:405px){
+  .rd-archive .rd-topics {gap:0 .66rem;font-size:.876rem}
+  .rd-archive .rd-topics [data-rd-count] {display:none}
+  .entry-caption {font-size:.82rem}
+  .other-notes a{grid-template-columns:2.65rem minmax(0,1fr) auto}
+  .rd-row .rd-details {flex-wrap:wrap}
+  .rd-article .check[data-check=adaptive] .check-options {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:375px){
+  .rd-archive .rd-row .rd-interactive {display:none}
+  .rd-archive[data-rd-filter=all] .rd-row .rd-interactive,
+  .rd-archive[data-rd-filter=saved] .rd-row .rd-interactive {display:block;margin-top:.3rem}
+  .rd-archive .rd-row .rd-interactive::before {content:none}
+  .rd-archive .rd-row .rd-details {align-items:flex-start}
+  .rd-archive .rd-row .rd-details > * + *::before {margin-inline:.33rem}
+}
