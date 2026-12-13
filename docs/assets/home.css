@@ -1,8 +1,9 @@
-/* The longer introduction fits alongside the same seven drawings. */
-.signature { padding-bottom:1.15rem }
+/* Let the headline follow the width of the intro beside or above the drawings. */
+.signature { container-type:inline-size; padding-bottom:1.15rem }
+.signature h1 { font-size:clamp(1.7rem,9.6cqi,3.15rem); line-height:1.11; text-wrap:balance; margin:0 0 .55em -.025em }
+.signature h1 a { color:var(--accent); font-style:italic; white-space:nowrap }
+.signature h1 a:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:.12em; text-decoration-thickness:.045em }
 .signature p { max-width:22.5em; text-wrap:balance; line-height:1.52; font-size:clamp(1.085rem,1.46vw,1.4rem) }
-.signature p+p { margin-top:.85em }
-.signature p .founder:hover { text-decoration:underline; text-underline-offset:.17em }
 .shortcuts { margin-top:1.75rem }
 .trial { min-width:0 }
 .trial-note { font:400 clamp(1.28rem,1.73vw,1.66rem)/1.12 Caveat,cursive; color:var(--annotation); margin-bottom:.85rem }
@@ -23,7 +24,6 @@
 }
 @media(max-width:780px){
   .signature p { font-size:1.06rem; max-width:none }
-  .signature p+p { margin-top:.72em }
 }
 @media(max-width:620px){
   .signature p { font-size:1.02rem; line-height:1.48 }

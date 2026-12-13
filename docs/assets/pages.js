@@ -108,7 +108,7 @@ function aboutPage(){
     ['2012–2016','Economics, LUMS','My curiosity about how people make decisions started here.','personas']
   ];
   return `<section class="narrow-page about-page">
-   <div class="profile"><div><h1>Hi, I’m Raza.</h1>
+   <div class="profile"><div><h1>How I got here</h1>
     <p>At university there were two paths to my lecture hall. Same distance, same view. One of them almost always drew a bigger crowd. I used to spend the walk wondering why.</p>
     <p>I’ve been following variations of that question ever since, through <a href="#project/shape">employee surveys</a>, <a href="#essay/personas">300 simulated readers</a> and <a href="#essay/city">a city you can walk through</a>.</p></div>
     <img src="/images/profile.jpeg" alt="Raza Hashmi"></div>

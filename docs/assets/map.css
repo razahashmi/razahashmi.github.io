@@ -12,15 +12,8 @@
 .cartography{display:grid;grid-template-columns:36% minmax(0,62%);gap:2%;align-items:center;padding:clamp(2rem,3.5vw,3.9rem) 0 clamp(2rem,2.8vw,3.3rem);scroll-margin-top:12px;position:relative}
 .cartography.preview{min-height:clamp(520px,46.6vw,755px)}
 .story-slot{z-index:1;min-width:0}
-.signature{padding:0 0 1.95rem}
-.signature h1{font-size:clamp(4.4rem,7.4vw,7.7rem);font-weight:400;letter-spacing:-.065em;margin-left:-.036em;line-height:.98;white-space:nowrap}
-.signature h1 em,.reading em{color:var(--accent);position:relative}
-.signature h1 svg{position:absolute;left:-3%;bottom:-1%;width:109%;height:.17em;fill:none;stroke:var(--accent);stroke-width:3.2;stroke-linecap:round;transform:rotate(-1deg)}
+.reading em{color:var(--accent);position:relative}
 .signature p{font-size:clamp(1.07rem,1.53vw,1.47rem);line-height:1.57;letter-spacing:-.022em;max-width:21em}
-.signature p:first-of-type{margin-top:1.9rem}
-.signature p+p{margin-top:.91em}
-.signature p a{white-space:nowrap;font-weight:500;text-decoration-color:color-mix(in srgb,var(--accent) 60%,transparent);text-decoration-thickness:1.3px;text-underline-offset:.18em}
-.signature p a.founder{font-weight:600;text-decoration:none}
 .shortcuts,.shortcuts a,.open-study,.key,.key>span,.map-meta,.to-map,.byline,.return-row,.return-row button,.adjoining button,.atlas-title,.postscript{display:flex;align-items:center}
 .shortcuts{margin-top:2.55rem;gap:1.8rem;flex-wrap:wrap}
 .shortcuts a,.open-study{font-size:clamp(.935rem,1.17vw,1.11rem);font-weight:600;gap:.43rem;letter-spacing:-.018em}
@@ -131,7 +124,6 @@
  .map-meta{gap:1rem}
  .key{gap:.92rem}
  .to-map{padding-left:1rem}
- .signature h1{font-size:7.65vw}
  .signature p{font-size:clamp(1.04rem,1.66vw,1.24rem)}
  .reading :is(h1,h2){font-size:clamp(2rem,3.8vw,2.9rem)}
  .map-meta{font-size:.839rem}
@@ -141,8 +133,6 @@
  .topbar nav{gap:1.03rem;font-size:.96rem}
  .cartography.preview{min-height:452px}
  .signature{padding-bottom:0}
- .signature h1{font-size:8vw}
- .signature p:first-of-type{margin-top:1.3rem}
  .signature p{font-size:1rem;line-height:1.5}
  .shortcuts{margin-top:1.65rem;gap:.88rem}
  .shortcuts a{font-size:.87rem;gap:.27rem}
@@ -163,9 +153,7 @@
  .topbar{height:70px}
  .cartography{display:flex;flex-direction:column;align-items:stretch;padding:2.5rem 0 1.8rem;gap:1.5rem}
  .signature{max-width:30rem;margin:auto}
- .signature h1{font-size:clamp(4.2rem,12vw,5.1rem)}
  .signature p{font-size:1.1rem;line-height:1.5;max-width:none}
- .signature p+p{margin-top:.55rem}
  .shortcuts{margin-top:1.42rem;gap:1.4rem}
  .shortcuts a{font-size:.96rem}
  .map-space,.story-slot{max-width:610px;margin:auto;width:100%}
@@ -189,9 +177,7 @@
  .topbar .logotype img{width:38px;height:35px}
  .topbar nav.open{font-size:1rem}
  .cartography.preview{padding:1.65rem 0 1.45rem}
- .signature h1{font-size:clamp(3.75rem,15vw,4.7rem)}
  .signature p{font-size:1.04rem;letter-spacing:-.017em}
- .signature p:first-of-type{margin-top:1.03rem}
  .shortcuts{margin-top:1rem}
  .shortcuts a{font-size:.94rem;gap:.42rem}
  .mark .g-name{font-size:clamp(.72rem,3.55cqw,.94rem);top:calc(100% + .18rem)}
@@ -227,7 +213,6 @@
  .shortcuts{gap:1rem}
  .shortcuts a{font-size:.865rem;gap:.3rem}
  .signature p{font-size:1rem}
- .signature h1{font-size:3.5rem}
  .topbar .logotype img{width:33px;height:31px}
 }
 @media(max-width:350px){

@@ -57,12 +57,10 @@
 .inks [data-ink=wine] i { --accent:#922248; --annotation:#c4821e }
 
 /* The introduction and routes into the work. */
-.signature h1 svg,.pen-strokes { stroke:var(--annotation) }
+.pen-strokes { stroke:var(--annotation) }
 .hand-note { color:var(--annotation); left:45%; top:.7%; transform:translateX(-50%) rotate(-7deg); text-align:center }
 .hand-note span { display:block }
 .signature p { line-height:1.54; letter-spacing:-.012em }
-.signature p a { color:var(--accent); text-decoration-color:color-mix(in srgb,var(--accent) 48%,var(--paper)) }
-.signature p a:hover { text-decoration-color:currentColor; text-decoration-thickness:2px }
 .shortcuts { margin-top:2.05rem; gap:clamp(1rem,1.7vw,1.8rem) }
 .shortcuts a { min-height:2.85em }
 .shortcuts a:first-child { border-radius:.42rem; background:var(--accent); color:var(--paper); padding:.71em 1.04em }
@@ -103,6 +101,13 @@
   .preview:not(.examining) .opening-tools { gap:.83rem }
   .opening-tools a,.preview:not(.examining) .to-map { border-left:1px solid var(--rule); padding-left:.83rem }
 }
+/* Keep the lower drawings clear of the central caption as the two columns narrow. */
+@media(min-width:1181px) {
+  .preview:not(.examining) .map-stage { aspect-ratio:800/595 !important }
+}
+@media(min-width:961px) and (max-width:1180px) {
+  .preview:not(.examining) .map-stage { aspect-ratio:800/625 !important }
+}
 @media(min-width:781px) and (max-width:960px) {
   .tools .github { display:none }
   .topbar,.topbar nav { gap:1.1rem }
@@ -111,6 +116,7 @@
   .shortcuts a:last-child .glyph { display:none }
   .shortcuts a { font-size:.86rem }
   .preview:not(.examining) .map-stage { aspect-ratio:800/670 !important }
+  .preview:not(.examining) .mark[data-point=shape] .g-name { left:46% }
   .preview:not(.examining) .map-meta { font-size:.825rem }
 }
 @media(min-width:571px) and (max-width:780px) {

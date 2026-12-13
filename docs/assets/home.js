@@ -1,7 +1,6 @@
 function storyIntro(){
   return `<div class="signature">
-    <h1>I’m <em>Raza.<svg aria-hidden="true" viewBox="0 0 301 24" preserveAspectRatio="none"><path d="M4 20 Q140 -9 293 12M29 21 Q162 1 243 16"/></svg></em></h1>
-    <p>I founded <a class="founder" href="#project/archeode">Archeode</a> and previously led product at <a class="founder" href="#project/shape">SHAPE Global</a>.</p>
+    <h1>I founded <a href="#project/archeode">Archeode</a> and previously led product at <a href="#project/shape">SHAPE Global</a>.</h1>
     <p>I build software and run experiments to understand how people and machines make decisions. Sometimes that means building AI agents. Sometimes it means simulating an entire city.</p>
     <div class="shortcuts"><a href="#work">Explore my work ${icon('forward')}</a><a href="#writing">Read my writing ${icon('forward')}</a></div>
   </div>`;
