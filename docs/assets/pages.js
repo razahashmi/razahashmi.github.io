@@ -68,7 +68,7 @@ function workPage(filter){
     ${path?`<div class="intro-role"><h2>${filter==='fde'?'Forward-deployed engineering':path.tag}</h2><p>${intentions[filter]}</p>${filter==='ml'?'<a class="text-link" href="#research">Research and publications ↗</a>':''}</div>`:''}
     <div class="project-list">${ids.map(id=>workRow(id,filter)).join('')}</div>
     <div class="end-links"><a class="text-link" href="#turns">${tagIcon('discovery')} What changed my mind</a>
-    <a class="btn" href="/files/RESUME_Raza_Hashmi.pdf" download>${icon('download')} CV through Aug 2025</a></div>
+    <a class="btn" href="/files/RESUME_Raza_Hashmi.pdf" download="Raza-Hashmi-CV.pdf">${icon('download')} Download CV</a></div>
   </section>`;
 }
 function projectPage(id,filter){
@@ -116,6 +116,6 @@ function aboutPage(){
    ${dates.map(([years,title,desc,id])=>`<div class="timeline-line"><span class="meta">${years}</span><div><h3>${id?'<a href="#project/'+id+'">'+title+'</a>':title}</h3><p>${desc}</p></div></div>`).join('')}
    <div class="contact"><h2>Working together</h2><p>I’d love to compare notes on how people correct AI assistants, test an agent’s judgment, or decide what deserves their attention. Send me an example that surprised you.</p>
    <div class="actions"><a class="btn solid" href="mailto:razahashmi93@gmail.com">${icon('mail')} Email me</a>
-   <a class="btn" href="/files/RESUME_Raza_Hashmi.pdf" download>${icon('download')} CV through Aug 2025</a></div></div>
+   <a class="btn" href="/files/RESUME_Raza_Hashmi.pdf" download="Raza-Hashmi-CV.pdf">${icon('download')} Download CV</a></div></div>
   </section>`;
 }

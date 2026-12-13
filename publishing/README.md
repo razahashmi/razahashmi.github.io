@@ -8,6 +8,7 @@ GitHub Pages serves the static site in `master:/docs`. The older Jekyll files in
 - The site uses the CSS, illustrations and browser scripts in `docs/assets/` directly. Edit the introduction in `home.js`, project descriptions in `work.js` and `stories.js`, and notes and case headlines in `notebook.js`.
 - Keep only public writing in `publishing/posts/`. To add an article, register its filename and excerpt opening in `publishing/build_essays.py`, then add its ID to a section in `docs/assets/reader.js`. Preserve existing permalinks. Experiment entries also need a calculation in `replications.js`.
 - The generated HTML pages, `docs/assets/essays.js`, RSS feed and sitemap are overwritten on build. Standalone reports in `docs/files/` are maintained separately. When retiring a page, remove its generated document or replace it with a redirect.
+- For CV changes, edit `publishing/cv.html` and run `python -B publishing/build_cv.py` before building the site. Check the one-page PDF in `docs/files/`. The site build updates the CV links with a digest of the PDF to refresh cached downloads.
 
 ## Build and check
 

@@ -30,7 +30,10 @@ function write(url, text) {
 }
 const versions = new Map();
 function version(_, file) {
-  if (!versions.has(file)) versions.set(file,createHash('sha256').update(read(file)).digest('hex').slice(0,10));
+  if (!versions.has(file)) {
+    const data = file.endsWith('.pdf') ? fs.readFileSync(path.join(out,file)) : read(file);
+    versions.set(file,createHash('sha256').update(data).digest('hex').slice(0,10));
+  }
   return '"'+file+'?v='+versions.get(file)+'"';
 }
 const indexed = new Map();
@@ -68,7 +71,7 @@ function page(ref,title,description,content,options={}) {
     .replace('<body>', '<body data-page="'+type+'" data-key="'+key+'">')
     .replace('href="#'+active+'"', 'href="#'+active+'" aria-current="page"')
     .replace('<!-- content -->',()=>content)
-    .replace(/"(\/assets\/[\w.-]+\.(?:js|css))"/g,version);
+    .replace(/"(\/assets\/[\w.-]+\.(?:js|css)|\/files\/RESUME_Raza_Hashmi\.pdf)"/g,version);
   write(url,urls(html));
 }
 
